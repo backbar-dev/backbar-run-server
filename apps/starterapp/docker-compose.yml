@@ -12,7 +12,7 @@
 # scaffold-proxy-subnet: 10.232.201.0/24
 services:
   "starterapp":
-    image: ghcr.io/backbar-dev/gas:main@sha256:cd0ba9aa837c81d82f81e547b49839fe6b731e5fdc46ad91ae51c83d059814a6
+    image: ghcr.io/backbar-dev/gas:main@sha256:9ae8af96783d93c36773e55c378d83554bd7590cef2bea13dd258bd935579520
     restart: unless-stopped
     # CIS Docker section 5 hardening. The audit and CI check every line.
     user: "65532:65532"
