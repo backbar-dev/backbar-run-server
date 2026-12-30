@@ -3,7 +3,7 @@
 # (Renovate proposes each new one) and the evidence folder bound read-only.
 services:
   monitor:
-    image: ghcr.io/backbar-dev/monitor:main@sha256:61c8ce7758fd7339709d13e69e65b75c3d28d13c56489e03ac528b98eaebc4e5
+    image: ghcr.io/backbar-dev/monitor:main@sha256:32ebbab2ef4a62c093aa04ef0281f81f10640fa1c3147f1d4145ee51dd2b1417
     restart: unless-stopped
     # Set both public addresses before the first deploy. Setup creates
     # settings for the gateway and ntfy, so Monitor has no .env yet.
