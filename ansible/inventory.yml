@@ -1,0 +1,53 @@
+# This server's inventory, written by scripts/new-server from its answers.
+# It holds no secrets; those are in secrets/host/vars.env.sops. new-server
+# rewrites the settings it owns on each run and keeps every other setting,
+# so one added by hand or by another script stays (docs/05).
+all:
+  children:
+    servers:
+      hosts:
+        backbar-run:
+          ansible_host: "23.254.182.218"
+          provision_data_class: "public"
+          provision_demo_gateway: "auth-demo"
+          ansible_user: "admin"
+          ansible_ssh_private_key_file: "~/.ssh/backbar-run-admin"
+          ansible_python_interpreter: "/usr/bin/python3"
+          deploy_user_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPRnVYy/VXhOR7+Atsk1+fEoUTbOSXo1lnfWBx7WEhDz deploy@backbar-run"
+          deploy_admin_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINssqyClhgID+ptI4ui7mWUIAGvk9DngvzP+EY/e1lE9 admin@backbar-run"
+          baseline_cis_l2_audit_rules: true
+          deploy_repo_url: "git@github.com:backbar-dev/backbar-run-server.git"
+          deploy_allowed_signers:
+            - "56832536+uppertoe@users.noreply.github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICWLtVrQvrfeKAJtcwQGGVnnkbOCwOMqgagu1d58XxHq"
+          deploy_auto_update: true
+          notify_ntfy_url: "http://127.0.0.1:8080/alerts"
+          deploy_engine: "deployd"
+          host_apply_release_wait_days: 0
+          log_export_aws_region: "ap-southeast-2"
+          log_export_s3_uri: "s3://backbar-run-logs/logs"
+          monitor_collector_apps:
+            - {"name": "caddy", "title": "Caddy", "services": ["caddy"], "purpose": "It receives every visit and passes it to the right app.", "backup": {"applies": false, "note": "It holds no data of the apps, and requests its certificates again when they are missing."}, "identity": {"applies": false, "note": "It stands in front of the apps, and nobody signs in to it."}}
+            - {"name": "auth", "title": "Interlock", "services": ["auth"], "hosts": ["auth.backbar.run"], "purpose": "It signs people in and decides which apps they may use.", "backup": {"applies": true}, "identity": {"applies": false, "note": "It issues the signed identity that the apps check."}}
+            - {"name": "ntfy", "title": "Notifications", "services": ["ntfy"], "purpose": "It sends the server's own notices to its administrators.", "backup": {"applies": true}, "identity": {"applies": false, "note": "Visitors cannot reach it, so nobody signs in to it through Interlock."}}
+            - {"name": "website", "title": "Backbar", "services": ["website"], "hosts": ["backbar.run", "southbay.backbar.run", "journal.backbar.run"], "purpose": "It serves the public pages about Backbar.", "backup": {"applies": false, "note": "Its pages are part of the server's repository, and it stores nothing."}, "identity": {"applies": false, "note": "Its pages are public, and nobody signs in to it."}}
+            - {"name": "monitor", "title": "Monitor", "services": ["monitor"], "hosts": ["monitor.backbar.run"], "purpose": "It shows how this server is built, updated and checked.", "backup": {"applies": true}, "identity": {"applies": false, "note": "Its pages are public, and nobody signs in to it."}}
+            - {"name": "starterapp", "title": "Starter app", "services": ["starterapp"], "hosts": ["starterapp.backbar.run"], "purpose": "It is the example that a new app starts from.", "backup": {"applies": true}, "identity": {"applies": true}}
+            - {"name": "bookings", "title": "Bookings", "services": ["bookings"], "hosts": ["bookings.demo.backbar.run"], "purpose": "People plan a sail with it, and choose a day and a session.", "backup": {"applies": false, "note": "It holds demonstration data, which is replaced every 12 hours and is not backed up."}, "identity": {"applies": true}}
+            - {"name": "register", "title": "Register", "services": ["register"], "hosts": ["register.demo.backbar.run"], "purpose": "People find a boat with it, check its condition and report damage.", "backup": {"applies": false, "note": "It holds demonstration data, which is replaced every 12 hours and is not backed up."}, "identity": {"applies": true}}
+            - {"name": "requests", "title": "Requests", "services": ["requests"], "hosts": ["requests.demo.backbar.run"], "purpose": "People send the committee a question or report a fault with it.", "backup": {"applies": false, "note": "It holds demonstration data, which is replaced every 12 hours and is not backed up."}, "identity": {"applies": true}}
+            - {"name": "auth-demo", "title": "Interlock (demonstration)", "services": ["auth-demo"], "hosts": ["auth.demo.backbar.run"], "purpose": "It signs people in to the demonstration apps.", "backup": {"applies": false, "note": "It holds demonstration accounts only."}, "identity": {"applies": false, "note": "It issues the signed identity that the demonstration apps check."}}
+          monitor_collector_backups:
+            - {"service": "auth", "limit_hours": 3}
+            - {"service": "ntfy", "limit_hours": 3}
+            - {"service": "monitor", "limit_hours": 3}
+            - {"service": "starterapp", "limit_hours": 3}
+          monitor_collector_enabled: true
+          monitor_collector_publish_backup_age: true
+          monitor_collector_publish_details: true
+          monitor_collector_publish_release_ids: true
+          monitor_collector_target_class: "live demo host"
+          notify_cis_scan_enabled: true
+          notify_host_audit_enabled: true
+          notify_heartbeat_cloudwatch: true
+          notify_heartbeat_region: "ap-southeast-2"
+          notify_phone_titles: true

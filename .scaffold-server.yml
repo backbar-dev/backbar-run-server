@@ -1,0 +1,33 @@
+# Per-server choices read by the scaffold's shared CI workflows
+# (scaffold/.github/workflows/server-*.yml). Everything else about CI is the
+# same on every server; this file is the one place a server differs.
+# See scaffold/docs/14-server-tooling.md.
+
+# Run the sign-in gateway's end-to-end suite against this server's guard
+# snippets (apps/auth/auth.caddy). Needs apps/auth enabled.
+gateway_chain: true
+# The gateway's repository, and the commit whose suite is run. Bump the
+# commit when the gateway image is bumped.
+gateway_repo: backbar-dev/interlock
+gateway_ref: 44c0fea732de338d0e0b6ae6b53567ff437f5d35
+
+# For each pinned ghcr.io image under this repository's own GitHub owner, check
+# that the commit named in the image's label is on its source repository's main
+# branch, that at least one check on that commit passed and that none failed
+# (scripts/check-image-provenance.sh). An image under another owner is not
+# checked, which on most servers includes the sign-in gateway from backbar-dev,
+# unless first_party_owners lists that owner. An image that CI cannot
+# read, or that has no such label, gives a warning, not a failure. The check reads the label and does not verify a
+# signature or an attestation.
+image_provenance: true
+
+# Outbound access: every app reaches only the outside hosts its
+# "# scaffold-egress: <hosts> -- <why>" marker grants, through an egress proxy
+# of its own; an app that must keep its outbound access carries
+# "# scaffold-egress-open -- <why>" (scaffold/docs/04-server-repo.md,
+# "Outbound access"). New servers start enforced.
+egress_enforced: true
+
+# Secrets are SOPS-encrypted under secrets/ (docs/13-secrets.md and
+# secrets/README.md): fail CI if any plaintext secret or env file is tracked.
+secrets_sops: true

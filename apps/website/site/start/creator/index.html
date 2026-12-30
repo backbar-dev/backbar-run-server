@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>A shared log for the ferry crew · Backbar</title>
+  <link rel="stylesheet" href="/css/preparation.min.721f1d46f4efac26ab2a8bab9074cf46dac846f6166cff0883c69a436d017b5e.css">
+</head>
+<body class="prepare practical">
+<a class="jump" href="#reading">Skip to the guide</a>
+<header class="top">
+  <div class="width line">
+    <a href="/" class="brand" aria-label="Backbar home">
+      <svg width="43" height="27" viewBox="0 0 132 80" aria-hidden="true"><path d="M4 66 H26 L33 30 C35 20 41 16 53 15 L99 10 L105 57 C106 63 109 66 116 66 H128" fill="none" stroke="#F2D14B" stroke-width="9"/></svg>
+      backbar
+    </a>
+    <div class="job-links">
+      <a href="/#guides" class="job-home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg>
+All guides</a>
+      
+    </div>
+  </div>
+</header>
+
+<div class="width task">
+  <main id="reading" tabindex="-1">
+    <div class="task-intro">
+      <div>
+        <p class="task-role">Create</p>
+        <h1>A shared log for the ferry crew</h1>
+      </div>
+      <svg viewBox="0 0 66 66" aria-hidden="true" stroke="#152440" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><rect x="6" y="10" width="54" height="50" rx="9" fill="#152440"/><rect x="6" y="5" width="54" height="50" rx="9" fill="#5be08a"/><path fill="none" d="M25 23l-8 9 8 9m15-18 8 9-8 9m-5-23-5 28"/></svg>
+
+    </div>
+    <p class="lede">Make a working copy of Ferry log on your computer. Change the welcome message so the next crew knows what to record.</p>
+    <div class="body"><h2 id="a-local-copy">A local copy</h2>
+<p>You’ll need Git, Go and Make. <a href="https://github.com/backbar-dev/gas" target="_blank" rel="noopener">Gas</a> supplies the starting files. The download needs an internet connection. The <code>--offline</code> option skips GitHub setup. Go may still download tools and packages.</p>
+<p>In a terminal, start in the folder where you keep your projects.</p>
+<pre><code>git clone --depth 1 https://github.com/backbar-dev/gas.git ferry-log
+cd ferry-log
+BASE=$(git rev-parse HEAD)
+scripts/init.sh --offline
+</code></pre>
+<p>Use fictional details for the trial.</p>
+<ul>
+<li>Enter <code>ferry-log</code> as the name and <strong>Ferry log</strong> as the title.</li>
+<li>Press Enter to accept <code>github.com/example-owner/ferry-log</code>. Choose <code>none</code> for the data class.</li>
+<li>Enter <strong>Alex Bay</strong>, <code>alex@example.org</code> and <strong>Bay Ferry Club</strong>.</li>
+<li>Enter <code>Australia/Melbourne</code> for the time zone and <code>own</code> for the design.</li>
+</ul>
+<p>Check the summary and type <code>y</code> to continue. When the tests pass, check the setup against the starter in the same terminal.</p>
+<pre><code>go run github.com/backbar-dev/circuit/cmd/kitcompat -base &quot;$BASE&quot; .
+</code></pre>
+<p>If the check stops, follow <strong>Changing the data an app stores</strong> in <code>docs/RECIPES.md</code>. When it passes, review the changed files and commit the setup locally.</p>
+<h2 id="the-first-change">The first change</h2>
+<p>Read <code>AGENTS.md</code>. Save the setup commit as the starting point for your first change.</p>
+<pre><code>BASE=$(git rev-parse HEAD)
+</code></pre>
+<p>Open <code>internal/web/templates/home.html</code>. In the first paragraph below <code>&lt;/h1&gt;</code>, replace the text with “Record the crossing for the next crew.” Keep the paragraph tags. Save the file and start the app.</p>
+<pre><code>make run
+</code></pre>
+<p>Open <code>http://127.0.0.1:8080/</code> in your browser. You should see <strong>Ferry log</strong> and the sentence you wrote. <a href="/start/organisation/#a-trial-on-your-computer">Save a crossing as Alex and check it as Jamie</a>.</p>
+<h2 id="after-a-restart">After a restart</h2>
+<p>Stop the app with <strong>Ctrl+C</strong>. In the same folder, run <code>make run</code> again. Open <code>http://127.0.0.1:8080/notes</code>. If you need to sign in again, enter Jamie’s details at <code>/dev/identity</code> and return to <code>/notes</code>.</p>
+<p>Check that the crossing appears once. The local copy keeps its notes in <code>data/dev.db</code>. If the crossing is missing, check which folder you started the app from before you add another note.</p>
+<h2 id="a-container-for-the-club">A container for the club</h2>
+<p>Stop the app. Run the tests and compare the edited app with the setup commit you saved earlier.</p>
+<pre><code>make test
+go run github.com/backbar-dev/circuit/cmd/kitcompat -base &quot;$BASE&quot; .
+</code></pre>
+<p>When both checks pass, start Docker and run <code>make image</code> to build a local image called <code>ferry-log</code>. The trial uses a placeholder registry address. Keep it and the trial data on your computer.</p>
+<p>For a real installation, follow <strong>Deploying</strong> in the new <code>README.md</code>. Set up a fresh copy for your repository. Bring across the features, tests and design decisions you want to keep. Check the data class with the club before recording anything about real people.</p>
+<p>Once the build on <code>main</code> has published the image, follow <code>docs/DEPLOYING.md</code>. Give the operator the reviewed <code>backbar.yaml</code>, the full image reference with its digest, the commit, the app address, the setting names and the roles. Keep passwords and keys out of the handover.</p>
+<h2 id="other-starting-points">Other starting points</h2>
+<p><strong>An existing app.</strong> You can keep a container written in another language. Use <a href="https://github.com/backbar-dev/machine/blob/main/docs/04-server-repo.md#an-app-declared-in-backbaryaml" target="_blank" rel="noopener">Machine’s guide to installing a declared app</a> if it supplies <code>backbar.yaml</code>. For an image on its own, <a href="https://github.com/backbar-dev/machine/blob/main/docs/adding-an-existing-image.md" target="_blank" rel="noopener">prepare a handover file</a>.</p>
+<p><strong>Another host.</strong> Follow <code>docs/STANDALONE.md</code> in the publishing repository. The app and its SQLite records can move together. The new operator provides storage, backups and HTTPS. The standalone example uses Authelia for sign-in. Follow <a href="/start/operate/#a-move-to-another-host">the checks for moving the log</a> before the crew starts work on the new host.</p>
+</div>
+    
+      <div class="next"><a href="/start/operate/">The crew log after an update<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+</a></div>
+    
+  </main>
+  <aside aria-label="In this guide">
+    <h2>In this guide</h2>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#a-local-copy">A local copy</a></li>
+    <li><a href="#the-first-change">The first change</a></li>
+    <li><a href="#after-a-restart">After a restart</a></li>
+    <li><a href="#a-container-for-the-club">A container for the club</a></li>
+    <li><a href="#other-starting-points">Other starting points</a></li>
+  </ul>
+</nav>
+  </aside>
+</div>
+</body>
+</html>

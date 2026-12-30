@@ -1,0 +1,18 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>How it was built – What Backbar learnt</title>
+    <link>https://journal.backbar.run/learnt/</link>
+    <description>Recent content in What Backbar learnt on How it was built</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-AU</language>
+    
+	  <atom:link href="https://journal.backbar.run/learnt/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+      
+        
+      
+    
+    
+  </channel>
+</rss>

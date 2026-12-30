@@ -1,0 +1,24 @@
+---
+include:
+  - scaffold/docker/caddy.base.yml
+  # Generated per-app proxy-network wiring (committed; CI checks it is in
+  # sync). After adding/removing an app below, re-render and commit:
+  #   bash scaffold/docker/render-caddy-routes.sh
+  - .generated/caddy/networks.yml
+  # The ntfy server that receives the host's security alerts. It publishes on
+  # 127.0.0.1:8080 only. apps/ntfy/README.md says how to receive alerts on a phone.
+  - apps/ntfy/docker-compose.yml
+  # The sign-in gateway, which signs people in with a code sent by email. It
+  # needs email settings before the first deploy; RUNBOOK.md, "Email for sign-in
+  # codes", lists them. It also needs at least one guarded site, which on a new
+  # server is /signed-in in apps/holding/holding.caddy. apps/auth/deploy.sh stops
+  # a deploy while either is missing. See scaffold/docs/07-auth.md.
+  - apps/auth/docker-compose.yml
+  - apps/monitor/docker-compose.yml
+  - apps/website/docker-compose.yml
+  - apps/starterapp/docker-compose.yml
+  # The demonstration: its own gateway, and the apps behind it.
+  - apps/auth-demo/docker-compose.yml
+  - apps/bookings/docker-compose.yml
+  - apps/register/docker-compose.yml
+  - apps/requests/docker-compose.yml

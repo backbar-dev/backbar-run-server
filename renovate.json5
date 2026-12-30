@@ -1,0 +1,35 @@
+{
+  // Renovate config. The shared preset holds every setting that Backbar
+  // servers have in common (scaffold/renovate/server.json5), and takes each
+  // Machine release as soon as it is published, because this server always
+  // runs the latest one (scaffold/renovate/server-demo.json5). This file holds
+  // only what is this server's own: the first-party images below.
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "github>backbar-dev/machine//renovate/server-demo.json5#v2026.12.30.3"
+  ],
+  "packageRules": [
+    // First-party images are gated by their own repository's CI before they
+    // publish, so they skip the preset's three-day wait for third-party
+    // digests. Add your own registry namespace or app names to the list.
+    // Interlock, the sign-in gateway, is held by the preset for a reviewed,
+    // hand-made pin, so it is excluded here.
+    {
+      "description": "First-party app images update after CI, without the third-party wait",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "ghcr.io/backbar-dev/**",
+        "!ghcr.io/backbar-dev/interlock"
+        // "ghcr.io/<your-org>/**"
+      ],
+      "matchUpdateTypes": ["digest", "pin", "pinDigest"],
+      "groupName": "first-party image digests",
+      "automerge": true,
+      // Rebase only when the pull request conflicts, so a pull request that
+      // is behind main but clean still merges.
+      "rebaseWhen": "conflicted",
+      "minimumReleaseAge": "0 days"
+    }
+  ]
+}

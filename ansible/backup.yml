@@ -1,0 +1,12 @@
+---
+# Installs the backup system. scripts/provision.sh and scripts/restore.sh run this
+# play, after they decrypt secrets/backup/ into backup/ on this computer.
+
+- name: Install database backup system
+  hosts: servers
+  become: true
+
+  roles:
+    - role: scaffold/ansible/roles/backup
+      vars:
+        backup_config_src: "{{ playbook_dir }}/../backup"

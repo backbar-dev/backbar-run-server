@@ -1,0 +1,130 @@
+# scaffold-egress: email-smtp.ap-southeast-2.amazonaws.com:587 -- the gateway sends sign-in codes by email
+# The gateway reaches only the outside hosts that a scaffold-egress marker in
+# this file names. Before the first deploy, add a marker for your mail
+# relay below, with the same host and port as SMTP_HOST and SMTP_PORT, such as
+# "# scaffold-egress: smtp.example.org:587 -- the gateway sends sign-in codes by email".
+# deploy.sh beside this file stops the deploy while the relay, or a setting the
+# gateway needs, is missing.
+services:
+  auth:
+    # Pinned by digest (supply-chain control; CI's image-pins job enforces it;
+    # the on-box vps-image-age check flags drift). The image is distroless
+    # and already runs as the nonroot user (65532). See scaffold/docs/08-security-model.md.
+    image: ghcr.io/backbar-dev/interlock:sha-44c0fea732de338d0e0b6ae6b53567ff437f5d35@sha256:94e721b8500e5fbba60f6489d617cfc67ac97e04aa1b3239ae59d0d5c647f103
+    restart: unless-stopped
+    # CIS Docker §5 runtime hardening. The auth binary needs no extra capabilities
+    # and binds only an internal port behind Caddy.
+    user: "65532:65532"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - path: ./.env
+        required: false # keep `docker compose config` valid in CI without a real .env
+      # The server's ntfy address and a write-only gateway-bot token reach the
+      # gateway through this same file: each deploy appends them to the
+      # rendered .env (scaffold docs/07, "Operator alerts from the gateway").
+      # No path outside this folder belongs here; the stack gate refuses one.
+    environment:
+      - DOMAIN=${DOMAIN}
+      # The gateway's address, as apps/auth/auth.caddy serves it. This and the
+      # next two override apps/auth/.env.
+      - AUTH_PUBLIC_URL=https://auth.${DOMAIN}
+      # The gateway refuses to start with this off, because an emailed code
+      # alone would then open the administration pages.
+      - TOTP_ENABLED=true
+      # The bare domain has a page behind the sign-in (apps/holding), so a
+      # sign-in that began there may return there.
+      - ALLOW_APEX_REDIRECT=true
+      # Soft heap target below mem_limit (128m): Go collects harder as the
+      # heap nears it, rather than the container being OOM-killed, which would
+      # take forward_auth down for every gated site.
+      - GOMEMLIMIT=100MiB
+      # Sign-in hardening (these override apps/auth/.env). They need an image
+      # with the per-IP wrong-code limit, which the pinned digest has: on older
+      # images RATELIMIT_PER_IP also guarded code guesses, so 300/15m there
+      # would loosen guessing. Six-digit email codes: ten wrong guesses burn a
+      # code, and RATELIMIT_PER_EMAIL_CEILING in apps/auth/.env caps the codes
+      # one address can be sent, so guessing stays slow and noisy, since the
+      # person receives every code an attacker asks for. Code requests and
+      # sends per client IP are generous because an organisation may reach the
+      # server from one NAT address; wrong codes have their own per-IP limit,
+      # refunded on a correct code.
+      - OTP_LENGTH=6
+      - OTP_MAX_TOTAL_ATTEMPTS=10
+      - RATELIMIT_PER_IP=300/15m
+      - RATELIMIT_SENDS_PER_IP=120/1h
+      # Each site's access rules, rendered by the scaffold from the .caddy
+      # files: the admin overview shows them as a "who can reach what" table.
+      - ROUTE_ACCESS_FILE=/etc/vps-auth/route-access.tsv
+      # The app-roles manifest the renderer writes from the apps' Caddy
+      # snippets (scaffold docs/07 "Protecting an app"). The gateway needs it
+      # to start.
+      - APP_ROLES_FILE=/etc/vps-auth/app-roles.tsv
+      # The gateway refuses to start unless AUTH_SIGNING_KEY is set and this
+      # file lists its public key, so that apps never get a key set that does
+      # not match what the gateway signs.
+      - AUTH_SIGNING_KEYS_FILE=/etc/vps-auth/signing-keys.pub
+      # The restore guard (the gateway's README, "Backups and restores";
+      # scaffold docs/gateway-restores.md): a generation and the ledger of
+      # removals, kept on auth_guard below, which the backups leave out. A
+      # restored database is then found, everyone is signed out, and the
+      # removals made since the backup are made again. The renderer refuses
+      # this setting without the volume, because a guard in the container's
+      # own layer would make every recreate look like a rebuild.
+      - RESTORE_GUARD_DIR=/guard
+    volumes:
+      - auth_data:/data
+      # Never backed up (backup.sh leaves out every *_guard volume); its
+      # ledger/ leaves the box with the logs, never its generation file.
+      - auth_guard:/guard
+      # Read-only, and only these generated files (no secrets in them).
+      - ../../.generated/caddy/route-access.tsv:/etc/vps-auth/route-access.tsv:ro
+      - ../../.generated/caddy/app-roles.tsv:/etc/vps-auth/app-roles.tsv:ro
+      - type: bind
+        source: ./signing-keys.pub
+        target: /etc/vps-auth/signing-keys.pub
+        read_only: true
+        bind:
+          create_host_path: false
+    # Proxy-network wiring is generated (.generated/caddy/networks.yml): auth
+    # joins only its own auth_proxy network, which Caddy also joins.
+    read_only: true
+    # /tmp is memory charged to this container's 128 MiB limit, so it is
+    # capped: the service writes nothing large there (request bodies are
+    # capped well below this; SQLite uses it only for small temporary sorts).
+    tmpfs:
+      - /tmp:size=16m
+    # cgroup_parent, not memswap_limit: Docker records memswap_limit and the
+    # systemd cgroup driver does not apply it, so the container swaps anyway.
+    # The slice (scaffold docker role) sets memory.swap.max=0 and cgroup v2
+    # enforces the smallest limit along the path. Safe here because measured
+    # usage is far under mem_limit; a container that cannot swap is OOM-killed
+    # rather than borrowing. Asserted by the compose audit (memory_tier).
+    cgroup_parent: vps-noswap.slice
+    # When the shared slice runs out, the kernel must kill an app before the
+    # gateway, on which every gated site depends. Caddy carries the same
+    # setting in the scaffold (docker/caddy.base.yml).
+    oom_score_adj: -800
+    mem_limit: 128m
+    pids_limit: 128
+    labels:
+      # Before a deploy replaces a running gateway, it runs this check in the new
+      # image with the new settings. If the check fails, the running gateway stays
+      # (scaffold/docs/04-server-repo.md, "A pre-deploy check"). deploy.sh runs
+      # the same check before the first start.
+      vps-scaffold.deploy.precheck: "-check-config"
+    healthcheck:
+      test: ["CMD", "/app", "-healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      # Generous on purpose: only startup failures inside this window are
+      # forgiven, and a full-stack recreate on a 2 GB box starves every app of
+      # CPU for minutes (2026-11-02 health-wait incident).
+      start_period: 120s
+
+volumes:
+  auth_data:
+  auth_guard:

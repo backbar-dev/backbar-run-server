@@ -1,0 +1,44 @@
+# Remote subscribe endpoint for the ntfy push server (phone app, browser).
+# ntfy enforces its own token/user auth (NTFY_AUTH_DEFAULT_ACCESS=deny-all), so
+# this is intentionally NOT placed behind the Caddy auth wall -- forward_auth
+# would break ntfy's streaming/websocket and app protocol.
+#
+# Activates once DOMAIN points at this host with DNS for ntfy.<domain>. Until
+# then, on-box publishing still works via 127.0.0.1:8080 -- see docker-compose.
+# scaffold-lint: public -- ntfy enforces its own token auth, and forward_auth would break its streaming
+ntfy.{$DOMAIN} {
+	# A token can mint more tokens: POST and PATCH on /v1/account/token, and
+	# POST on /v1/account/login, each return a new token that no revocation of the
+	# original reaches. An administrator's token can also create a user with a
+	# password, read other users' tokens, give a user access to a topic, or open a
+	# topic to everyone by reserving it, and all of these outlive the token. No ntfy setting turns
+	# these off, so they are refused here. Phones and publishers use none of them.
+	# Make tokens and users on the server with: docker exec ntfy ntfy token add
+	# <user>, and docker exec -it ntfy ntfy user add <user>
+	@mint {
+		method POST PATCH
+		path /v1/account/token /v1/account/login
+	}
+	@users {
+		method PUT POST PATCH DELETE
+		path /v1/users /v1/users/*
+	}
+	@user_tokens path /v1/users/tokens /v1/users/tokens/*
+	@account {
+		method POST
+		path /v1/account /v1/account/reservation
+	}
+	# A public site has no guard. public_route refuses any upgrade except
+	# ntfy's websocket, and strip_public drops the gateway's cookies and any
+	# identity headers a client sends (see apps/auth/auth.caddy).
+	route {
+		import public_route
+		respond @mint "Token creation is disabled on this server." 403
+		respond @users "User management is disabled on this site." 403
+		respond @user_tokens "User management is disabled on this site." 403
+		respond @account "Account creation and topic reservation are disabled on this site." 403
+		reverse_proxy ntfy:8080 {
+			import strip_public
+		}
+	}
+}

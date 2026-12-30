@@ -1,0 +1,32 @@
+# Keep Theatre's guarded sign-in check beside the public Block site.
+# scaffold-app-label: "Sign-in check"
+{$DOMAIN} {
+	@signed_in path /signed-in /signed-in/*
+	handle @signed_in {
+		header Content-Type "text/html; charset=utf-8"
+		header Cache-Control "no-store"
+		import role_gate "holding" "user"
+		respond `<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign-in is working</title>
+</head>
+<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,sans-serif;padding:16px;box-sizing:border-box">
+<p style="font-size:1.125rem;line-height:1.5;margin:0">You are signed in to this server.</p>
+</body>
+</html>
+` 200
+	}
+	# scaffold-lint: open-path -- /*: the public homepage and setup guide carry no user data
+	handle {
+		route {
+			import public_route
+			reverse_proxy website:8080 {
+				import strip_public
+			}
+		}
+	}
+}

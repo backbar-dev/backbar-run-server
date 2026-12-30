@@ -1,0 +1,10 @@
+# scaffold-gateway-domains: demo.backbar.run
+# scaffold-lint: public -- the sign-in pages of the demonstration
+auth.demo.backbar.run {
+	@internal path /verify /healthz
+	respond @internal 404
+
+	reverse_proxy auth-demo:8080 {
+		header_up X-Forwarded-For {http.request.remote.host}
+	}
+}

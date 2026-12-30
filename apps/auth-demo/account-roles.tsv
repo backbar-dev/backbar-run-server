@@ -1,0 +1,9 @@
+admin	bookings	admin
+admin	bookings	user
+admin	register	admin
+admin	register	user
+admin	requests	admin
+admin	requests	user
+member	bookings	user
+member	register	user
+member	requests	user

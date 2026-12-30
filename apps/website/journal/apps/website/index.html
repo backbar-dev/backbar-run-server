@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"
+  data-brand="atlas" data-brand-contract="2" data-material="sheet"
+  data-access="public"
+  data-section="apps"
+  data-site-offline="true"
+  data-offline="true"
+  data-recent="true" data-kind="page"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/site.webmanifest" rel="manifest" />
+<title>The club&#39;s website – How it was built</title>
+  <meta name="description" content="The Front desk connects the club’s apps, racing timetable and gear checklist." /><link rel="canonical" href="https://journal.backbar.run/apps/website/" itemprop="url" />
+
+<meta property="og:title" content="The club&#39;s website">
+<meta
+  property="og:description"
+  content="
+    The Front desk connects the club’s apps, racing timetable and gear checklist.
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://journal.backbar.run/apps/website/"><meta property="article:section" content="apps">
+
+
+<meta
+  property="article:modified_time"
+  content="2026-12-29T00:27:06+11:00">
+
+
+
+	<meta itemprop="name" content="The club&#39;s website">
+	<meta itemprop="description" content="The Front desk connects the club’s apps, racing timetable and gear checklist.">
+	<meta itemprop="dateModified" content="2026-12-29T00:27:06+11:00">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="The club&#39;s website">
+	<meta name="twitter:description" content="The Front desk connects the club’s apps, racing timetable and gear checklist.">
+
+    <link rel="preload" href="/css/compiled/main.min.9b5b3711709ccb2f17521ab236d0fd11e4f2664d887aad77f01bb7181b0324c6.css" as="style" integrity="sha256-m1s3EXCcyy8XUhqyNtD9EeTyZk2Ieq138Bu3GBsDJMY=" />
+    <link href="/css/compiled/main.min.9b5b3711709ccb2f17521ab236d0fd11e4f2664d887aad77f01bb7181b0324c6.css" rel="stylesheet" integrity="sha256-m1s3EXCcyy8XUhqyNtD9EeTyZk2Ieq138Bu3GBsDJMY=" />
+
+  
+
+
+
+
+
+
+<script src="/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  
+  <link rel="stylesheet" href="/brands/fonts/fonts.css" />
+  <link rel="preload" href="/brands/fonts/SourceSerif4-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/brands/fonts/Figtree-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/handbook.min.d4527bddab8c99fd203edc4a01846e302d13f996ba260b21ebb6515c19e17ae5.css" integrity="sha256-1FJ73auMmf0gPtxKAYRuMC0T&#43;Za6Jgsh67ZRXBnheuU=" />
+  <meta name="theme-color" content="#fcfcf9" />
+</head>
+<body class="hb">
+    <a class="hb-skip" href="#content">Skip to content</a><header class="hb-header">
+  <div class="hb-header-inner">
+    <a class="hb-home" href="/">The Build Journal</a>
+    <span class="jr-edition">South Bay &nbsp; / &nbsp; December 2026</span>
+    <button class="hb-menu-button" type="button" aria-expanded="false" aria-controls="hb-menu">Contents</button>
+  </div>
+</header>
+<div class="hb-backdrop" hidden></div>
+<nav id="hb-menu" class="hb-menu" aria-label="Site" hidden>
+  <div class="hb-menu-head">
+    <p class="hb-menu-title">The Build Journal</p>
+    <button class="hb-menu-close" type="button">Close</button>
+  </div>
+  
+<div class="hb-search" role="search">
+  <label class="hb-visually-hidden" for="hb-q-phone">Search the site</label>
+  <input id="hb-q-phone" class="hb-search-input" type="search" autocomplete="off" spellcheck="false"
+    placeholder="Search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="hb-q-phone-results" />
+  <button class="hb-kbd" type="button" tabindex="-1" aria-hidden="true">/</button>
+  <ul id="hb-q-phone-results" class="hb-results" role="listbox" hidden></ul>
+</div>
+
+  <div class="hb-recent" hidden>
+    <h2>Recently viewed</h2>
+    <ul></ul>
+  </div>
+  <ul class="jr-index">
+  
+    
+    
+    <li><a href="/builds/">Build records</a></li>
+    
+  
+    
+    
+    <li><a href="/apps/" aria-current="location">The apps</a></li>
+    
+  
+    
+    
+    <li><a href="/make/">Make your own</a></li>
+    
+  
+    
+    
+    <li><a href="/learnt/">What Backbar learnt</a></li>
+    
+  
+    
+    
+    <li><a href="/rejected/">Rejected builds</a></li>
+    
+  
+    
+    
+    <li><a href="/investigations/">Investigations</a></li>
+    
+  
+    
+    
+    <li><a href="/method/">How these records are kept</a></li>
+    
+  
+</ul>
+
+</nav>
+<div class="hb-progress" hidden><span></span></div>
+    <p class="hb-offline" role="status" hidden>
+      <span class="hb-offline-phone">This phone is offline. Pages saved for offline use are still available.</span>
+      <span class="hb-offline-device">This device is offline. Pages saved for offline use are still available.</span>
+    </p>
+    <div class="jr-home-body">
+      <main id="content" class="hb-main jr">
+        <nav class="hb-crumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/apps/">The apps</a>
+</nav>
+
+    <header class="jr-head">
+      <h1>The club&#39;s website</h1>
+      <p class="hb-lede">The Front desk connects the club’s apps, racing timetable and gear checklist.</p>
+      <p class="jr-live"><a href="https://southbay.backbar.run/handbook/" rel="noreferrer">Visit the Front desk <span aria-hidden="true">↗</span></a></p>
+    </header>
+
+    <dl class="jr-facts jr-facts--app">
+      <div><dt><svg class="jr-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3"/><path d="M2.5 10H7M13 10h4.5"/>
+</svg>
+Built from</dt><dd><a href="https://github.com/backbar-dev/block">Block, the static site template</a></dd></div>
+      <div><dt><svg class="jr-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M10 17.5V9M10 9L5 4M10 9l5-5M3.5 4H6.5V7M16.5 4H13.5V7"/>
+</svg>
+Edits</dt><dd>22 edits since 7 December 2026</dd></div>
+      <div><dt><svg class="jr-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M12 2.5V6h3.5M7.5 10h5M7.5 13h5"/>
+</svg>
+Source</dt><dd><a href="https://github.com/backbar-dev/southbay-site">The site's repository</a></dd></div>
+      <div><dt><svg class="jr-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 2.5h6l4.5 4.5v6L13 17.5H7L2.5 13V7z"/><path d="M7 10h6"/>
+</svg>
+Editing by visitors</dt><dd>Not offered</dd></div>
+    </dl>
+
+    <h2 id="editing">How the site is edited</h2>
+    <p>Visitors to the demonstration cannot edit the club's website. This page shows the edits the journal has recorded from before the repository was published and from its main branch since then. Work still on other branches is outside this history.</p>
+
+    <h2 id="history">Recorded edits through 14 December 2026</h2>
+    <ol class="jr-rows">
+      <li><span class="jr-label">14 December 2026</span><span>Link weekday room hire and keep room names readable on phones. The commit is <a href="https://github.com/backbar-dev/southbay-site/commit/1be744600fc5c7648bfe89610cb088fed39f9f6a"><code>1be7446</code></a>.</span></li>
+      <li><span class="jr-label">14 December 2026</span><span>Connect the fleet guide to boat assessments. The commit is <a href="https://github.com/backbar-dev/southbay-site/commit/6430b895a15d1d9b46beb058bf183df5374169ad"><code>6430b89</code></a>.</span></li>
+      <li><span class="jr-label">14 December 2026</span><span>Connect Learn to Sail courses to term dates. The commit is <a href="https://github.com/backbar-dev/southbay-site/commit/d9de3063b81e520f5f561903abaf1d005083d371"><code>d9de306</code></a>.</span></li>
+      <li><span class="jr-label">14 December 2026</span><span>Keep membership fees readable on phones. The commit is <a href="https://github.com/backbar-dev/southbay-site/commit/252d15a33b5e42e877a9dd5eb67b834044c37ffe"><code>252d15a</code></a>.</span></li>
+      <li><span class="jr-label">14 December 2026</span><span>Link the twilight race report to the programme and the regatta notice. The commit is <a href="https://github.com/backbar-dev/southbay-site/commit/9ab6358d02cb1cf57eae913d4803a11e731cd95f"><code>9ab6358</code></a>.</span></li>
+      <li><span class="jr-label">14 December 2026</span><span>Discard cleared and dismissed Handbook search results. The commit is <a href="https://github.com/backbar-dev/southbay-site/commit/eeec3ec3730b7f44ca414814017435db4deff740"><code>eeec3ec</code></a>.</span></li>
+      <li><span class="jr-label">14 December 2026</span><span>Show access labels only where readers need to sign in. The commit is <a href="https://github.com/backbar-dev/southbay-site/commit/79f196aff1e4046aca6dfeed836aa2a5428a705d"><code>79f196a</code></a>.</span></li>
+      <li><span class="jr-label">14 December 2026</span><span>Bring the Sailcloth daylight regatta design to the club homepage. The commit is <a href="https://github.com/backbar-dev/southbay-site/commit/74aa058774ec94be1cf5d46cf53d6d2c92977060"><code>74aa058</code></a>.</span></li>
+      <li><span class="jr-label">14 December 2026</span><span>Use Label Sailcloth for the South Bay race programme. The commit is <a href="https://github.com/backbar-dev/southbay-site/commit/e2a18da37fb6efc90a9e16f1935f2f8d0bcacdea"><code>e2a18da</code></a>.</span></li>
+      <li><span class="jr-label">14 December 2026</span><span>Take the brand pack from Label (backbar-dev/label v0.5.0). The commit is <a href="https://github.com/backbar-dev/southbay-site/commit/49fafba3fb91afb715e96cc5e75e6ef9b4a72b82"><code>49fafba</code></a>.</span></li>
+      <li><span class="jr-label">14 December 2026</span><span>Restore the daylight Sailcloth layout and public club export. The commit is <a href="https://github.com/backbar-dev/southbay-site/commit/75e51f95b8e21f74fc0f2a1d089e329eee4be389"><code>75e51f9</code></a>.</span></li>
+      <li><span class="jr-label">14 December 2026</span><span>Backbar names in prose, in place of the legacy repository names. The commit is <a href="https://github.com/backbar-dev/southbay-site/commit/8aa552bf27d8ef5324427e554a2cab005110686c"><code>8aa552b</code></a>.</span></li>
+      <li><span class="jr-label">14 December 2026</span><span>CI runs on every pull request, so its check can be required. The commit is <a href="https://github.com/backbar-dev/southbay-site/commit/a617a9b7649f58eb0021e007e1bd09ab72e38a62"><code>a617a9b</code></a>.</span></li>
+      <li><span class="jr-label">8 December 2026</span><span>The site&#39;s repository was published. The commit is <a href="https://github.com/backbar-dev/southbay-site/commit/0cfc51ae007a445c7bf568a85b710768c94fb017"><code>0cfc51a</code></a>.</span></li>
+      <li><span class="jr-label">8 December 2026</span><span>Noticeboard: the owner-approved vocabulary, wording approved, and the journal&#39;s address.</span></li>
+      <li><span class="jr-label">8 December 2026</span><span>Allow only known file types, and read any file that starts with &lt; as XML.</span></li>
+      <li><span class="jr-label">8 December 2026</span><span>Raw HTML off, with the template&#39;s safe shortcodes.</span></li>
+      <li><span class="jr-label">7 December 2026</span><span>Member wording for the access labels.</span></li>
+      <li><span class="jr-label">7 December 2026</span><span>Footer: How this was built points at the site&#39;s page in the build journal.</span></li>
+      <li><span class="jr-label">7 December 2026</span><span>The club&#39;s website: the season, the fleet, the noticeboard, the server strip and the members&#39; handbook.</span></li>
+      <li><span class="jr-label">7 December 2026</span><span>Set up with init.sh: South Bay Sailing Club, public, no editor.</span></li>
+      <li><span class="jr-label">7 December 2026</span><span>Start from vps-static-site-template f4e87da.</span></li>
+    </ol>
+    <p class="jr-note">An edit whose subject names vps-static-site-template refers to Block, which was renamed on 14 December 2026.</p>
+    <p class="jr-note">Edits made before the site's repository was published are listed without links, because that part of its history is kept private.</p>
+
+      </main>
+    </div><footer class="hb-footer">
+  <div class="hb-footer-inner">
+    <a href="/">The Build Journal</a>
+    <a href="/method/">How we keep the records</a>
+    <a href="https://southbay.backbar.run/">South Bay Sailing Club</a>
+  </div>
+</footer>
+<button class="hb-top" type="button" aria-label="Back to the top of the page" hidden>Top</button>
+    <p class="hb-toast" role="status" aria-live="polite"></p>
+<script defer src="/js/main.min.c3888f14a9fbc15a16770b9cacec82f199f8c06f790294f3900f598f3f126f4f.js" integrity="sha256-w4iPFKn7wVoWdwucrOyC8Zn4wG95ApTzkA9Zjz8Sb08="></script>
+    <script defer src="/js/flexsearch.bundle.min.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w="></script>
+    <script defer src="/en.search.min.2f532f66ae3146b162cd5ee7bc208bb3f8717e1d45002068126275969c240b4d.js" integrity="sha256-L1MvZq4xRrFizV7nvCCLs/hxfh1FACBoEmJ1lpwkC00="></script>
+<script defer src="/js/handbook.min.74192dc83b537ecc214593cda7fb0af1b10b3b6d4c6175b68ac7115e54869ddf.js" integrity="sha256-dBktyDtTfswhRZPNp/sK8bELO21MYXW2iscRXlSGnd8="></script>
+<script defer src="/js/copy.min.9d4896b5c63287d5979c08641bc492e265f62f6e9c624790a5b21323d01e3684.js" integrity="sha256-nUiWtcYyh9WXnAhkG8SS4mX2L26cYkeQpbITI9AeNoQ="></script></body>
+</html>

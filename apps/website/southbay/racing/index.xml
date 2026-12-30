@@ -1,0 +1,38 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>South Bay Sailing Club – Race days</title>
+    <link>https://southbay.backbar.run/racing/index.xml</link>
+    <description>Recent content in Race days on South Bay Sailing Club</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-AU</language>
+    <lastBuildDate>Tue, 08 Dec 2026 10:25:42 +1100</lastBuildDate>
+    
+	  <atom:link href="https://southbay.backbar.run/racing/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+      
+        
+      
+    
+    
+    <item>
+      <title>The Brannock Point Regatta 2027</title>
+      <link>https://southbay.backbar.run/racing/regatta-2027/</link>
+      <pubDate>Tue, 08 Dec 2026 10:25:42 +1100</pubDate>
+      
+      <guid>https://southbay.backbar.run/racing/regatta-2027/</guid>
+      <description>
+        
+        
+        &lt;div class=&#34;sb-race-summary&#34;&gt;
+  &lt;p&gt;&lt;time datetime=&#34;2027-01-23&#34;&gt;Saturday 23 January 2027&lt;/time&gt; · First start at &lt;time datetime=&#34;11:00&#34;&gt;11 am&lt;/time&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;time datetime=&#34;2027-01-24&#34;&gt;Sunday 24 January 2027&lt;/time&gt; · First start at &lt;time datetime=&#34;10:30&#34;&gt;10.30 am&lt;/time&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;a href=&#34;https://southbay.backbar.run/racing/regatta-2027/visitor-handout.txt&#34; download&gt;Visitor handout (TXT)&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+
+
+      </description>
+    </item>
+    
+  </channel>
+</rss>

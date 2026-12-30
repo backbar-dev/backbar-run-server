@@ -1,0 +1,57 @@
+# The gateway of the demonstration apps under demo.backbar.run. It runs
+# Interlock's demonstration build of the same commit as apps/auth
+# (scaffold/docs/07-auth.md, "A demonstration gateway beside the standard one").
+services:
+  auth-demo:
+    image: ghcr.io/backbar-dev/interlock:demo-sha-44c0fea732de338d0e0b6ae6b53567ff437f5d35@sha256:aaae6d476efee14e58469df6ec7b124d524c9788897e1ea0f42cd5c291bcdfb1
+    restart: unless-stopped
+    user: "65532:65532"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      vps-scaffold.deploy.precheck: "-check-config"
+    env_file:
+      - path: ./.env
+        required: false # the secrets, which the deploy writes from SOPS
+    environment:
+      - DEMO_MODE=on
+      - DEMO_DOMAIN=backbar.run
+      - DOMAIN=demo.backbar.run
+      - COOKIE_DOMAIN=demo.backbar.run
+      - AUTH_PUBLIC_URL=https://auth.demo.backbar.run
+      - DEFAULT_REDIRECT=https://requests.demo.backbar.run/requests
+      - EMAIL_BACKEND=capture
+      - OTP_LENGTH=6
+      - GOMEMLIMIT=100MiB
+      - DEMO_PERSONA_ROLES_FILE=/etc/vps-auth/account-roles.tsv
+      - APP_ROLES_FILE=/etc/vps-auth/app-roles.tsv
+      - ROUTE_ACCESS_FILE=/etc/vps-auth/route-access.tsv
+      - AUTH_SIGNING_KEYS_FILE=/etc/vps-auth/signing-keys.pub
+    volumes:
+      - auth_demo_data:/data
+      - ./account-roles.tsv:/etc/vps-auth/account-roles.tsv:ro
+      - ../../.generated/caddy/auth-demo/app-roles.tsv:/etc/vps-auth/app-roles.tsv:ro
+      - ../../.generated/caddy/auth-demo/route-access.tsv:/etc/vps-auth/route-access.tsv:ro
+      - type: bind
+        source: ./signing-keys.pub
+        target: /etc/vps-auth/signing-keys.pub
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cgroup_parent: vps-noswap.slice
+    mem_limit: 128m
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD", "/app", "-healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+
+volumes:
+  auth_demo_data:

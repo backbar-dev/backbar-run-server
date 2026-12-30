@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"
+  data-brand="atlas" data-brand-contract="2" data-material="sheet"
+  data-access="public"
+  data-section="learnt"
+  data-site-offline="true"
+  data-offline="true"
+  data-recent="true"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/site.webmanifest" rel="manifest" />
+<title>What Backbar learnt – How it was built</title>
+  <meta name="description" content="The changes to the platform that each build led to, in the order they were merged." /><link rel="canonical" href="https://journal.backbar.run/learnt/" itemprop="url" />
+
+<meta property="og:title" content="What Backbar learnt">
+<meta
+  property="og:description"
+  content="
+    The changes to the platform that each build led to, in the order they were merged.
+  ">
+<meta
+  property="og:type"
+  content="
+    website
+  ">
+<meta property="og:url" content="https://journal.backbar.run/learnt/">
+
+
+	<meta itemprop="name" content="What Backbar learnt">
+	<meta itemprop="description" content="The changes to the platform that each build led to, in the order they were merged.">
+	<meta itemprop="dateModified" content="2026-12-07T17:35:22+11:00">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="What Backbar learnt">
+	<meta name="twitter:description" content="The changes to the platform that each build led to, in the order they were merged.">
+
+    <link rel="preload" href="/css/compiled/main.min.9b5b3711709ccb2f17521ab236d0fd11e4f2664d887aad77f01bb7181b0324c6.css" as="style" integrity="sha256-m1s3EXCcyy8XUhqyNtD9EeTyZk2Ieq138Bu3GBsDJMY=" />
+    <link href="/css/compiled/main.min.9b5b3711709ccb2f17521ab236d0fd11e4f2664d887aad77f01bb7181b0324c6.css" rel="stylesheet" integrity="sha256-m1s3EXCcyy8XUhqyNtD9EeTyZk2Ieq138Bu3GBsDJMY=" />
+
+  
+
+
+
+
+
+
+<script src="/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  
+  <link rel="stylesheet" href="/brands/fonts/fonts.css" />
+  <link rel="preload" href="/brands/fonts/SourceSerif4-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/brands/fonts/Figtree-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/handbook.min.d4527bddab8c99fd203edc4a01846e302d13f996ba260b21ebb6515c19e17ae5.css" integrity="sha256-1FJ73auMmf0gPtxKAYRuMC0T&#43;Za6Jgsh67ZRXBnheuU=" />
+  <meta name="theme-color" content="#fcfcf9" />
+</head>
+<body class="hb">
+    <a class="hb-skip" href="#content">Skip to content</a><header class="hb-header">
+  <div class="hb-header-inner">
+    <a class="hb-home" href="/">The Build Journal</a>
+    <span class="jr-edition">South Bay &nbsp; / &nbsp; December 2026</span>
+    <button class="hb-menu-button" type="button" aria-expanded="false" aria-controls="hb-menu">Contents</button>
+  </div>
+</header>
+<div class="hb-backdrop" hidden></div>
+<nav id="hb-menu" class="hb-menu" aria-label="Site" hidden>
+  <div class="hb-menu-head">
+    <p class="hb-menu-title">The Build Journal</p>
+    <button class="hb-menu-close" type="button">Close</button>
+  </div>
+  
+<div class="hb-search" role="search">
+  <label class="hb-visually-hidden" for="hb-q-phone">Search the site</label>
+  <input id="hb-q-phone" class="hb-search-input" type="search" autocomplete="off" spellcheck="false"
+    placeholder="Search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="hb-q-phone-results" />
+  <button class="hb-kbd" type="button" tabindex="-1" aria-hidden="true">/</button>
+  <ul id="hb-q-phone-results" class="hb-results" role="listbox" hidden></ul>
+</div>
+
+  <div class="hb-recent" hidden>
+    <h2>Recently viewed</h2>
+    <ul></ul>
+  </div>
+  <ul class="jr-index">
+  
+    
+    
+    <li><a href="/builds/">Build records</a></li>
+    
+  
+    
+    
+    <li><a href="/apps/">The apps</a></li>
+    
+  
+    
+    
+    <li><a href="/make/">Make your own</a></li>
+    
+  
+    
+    
+    <li><a href="/learnt/" aria-current="page">What Backbar learnt</a></li>
+    
+  
+    
+    
+    <li><a href="/rejected/">Rejected builds</a></li>
+    
+  
+    
+    
+    <li><a href="/investigations/">Investigations</a></li>
+    
+  
+    
+    
+    <li><a href="/method/">How these records are kept</a></li>
+    
+  
+</ul>
+
+</nav>
+<div class="hb-progress" hidden><span></span></div>
+    <p class="hb-offline" role="status" hidden>
+      <span class="hb-offline-phone">This phone is offline. Pages saved for offline use are still available.</span>
+      <span class="hb-offline-device">This device is offline. Pages saved for offline use are still available.</span>
+    </p>
+    <div class="jr-home-body">
+      <main id="content" class="hb-main jr">
+        
+    <nav class="hb-crumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+</nav>
+
+<header class="hb-page-head hb-c3">
+  
+  <p class="hb-saved-note" hidden></p>
+  <h1>What Backbar learnt</h1><p class="hb-lede">The changes to the platform that each build led to, in the order they were merged.</p>
+</header>
+<p>17 pull requests to Circuit and Gas came from the builds so far. Each entry names the gap that led to it.</p>
+    <p class="jr-note">Backbar's components were renamed on 14 December 2026, and their repositories moved to the backbar-dev organisation. Records written before then use the earlier names: vps-app-kit, or the kit, is now Circuit; vps-app-template is now Gas; and vps-base-template, or the scaffold, is now Machine. Their pull requests are in archived repositories, so most are listed without a link.</p>
+<ol class="jr-timeline"><li class="jr-day"><h2>6 December 2026</h2></li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">10:56 pm</span> Circuit #51</p>
+        <p class="jr-event-title">Child records, table aliases and matrix rows in a state</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/requests-round-3/#finding-3.1">Requests, finding 3.1</a>: Child records: child_of, CreateUnder, and a mutation run for the parent link.</li>
+          <li><a href="/builds/requests-round-3/#finding-3.3">Requests, finding 3.3</a>: testkit can seed a record in a given state for an action.</li>
+          <li><a href="/builds/requests-round-3/#finding-3.4">Requests, finding 3.4</a>: Ownership conditions work under a table alias, and kitlint warns otherwise.</li>
+          <li><a href="/builds/requests-round-3/#finding-3.10">Requests, finding 3.10</a>: A child record&#39;s parent column could be forged; found while fixing 3.1.</li>
+        </ul>
+      </li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">11:08 pm</span> Circuit #52</p>
+        <p class="jr-event-title">gateway: a display name on the dev sign-in stand-in</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/requests-round-3/#finding-3.7">Requests, finding 3.7</a>: The development sign-in has a display name.</li>
+        </ul>
+      </li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">11:08 pm</span> Gas #29</p>
+        <p class="jr-event-title">Clean-room fixes: the declaration, the palette&#39;s forms, the unattended path and the mutation defaults</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/requests-round-3/#finding-3.2">Requests, finding 3.2</a>: The template wires the declaration flag and its generate step.</li>
+          <li><a href="/builds/requests-round-3/#finding-3.5">Requests, finding 3.5</a>: brand.yaml accepts the palette in the forms its docs show, with a plainer error.</li>
+          <li><a href="/builds/requests-round-3/#finding-3.6">Requests, finding 3.6</a>: An unattended path for hard-to-undo decisions (provisional: HARD:), and one decisions log.</li>
+          <li><a href="/builds/requests-round-3/#finding-3.8">Requests, finding 3.8</a>: The template&#39;s CI runs kitmutate -ops, and the mutation run on access changes, by default.</li>
+        </ul>
+      </li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">11:12 pm</span> Circuit #53</p>
+        <p class="jr-event-title">kitlint: a provisional decision marked HARD is listed first, and loudly</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/requests-round-3/#finding-3.6">Requests, finding 3.6</a>: An unattended path for hard-to-undo decisions (provisional: HARD:), and one decisions log.</li>
+        </ul>
+      </li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">11:22 pm</span> Gas #30</p>
+        <p class="jr-event-title">The palette error, in the owner&#39;s plainer wording</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/requests-round-3/#finding-3.5">Requests, finding 3.5</a>: brand.yaml accepts the palette in the forms its docs show, with a plainer error.</li>
+        </ul>
+      </li><li class="jr-day"><h2>7 December 2026</h2></li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">6:46 am</span> Circuit #58</p>
+        <p class="jr-event-title">kitmutate and tests outside the matrix; kitlint and public-read helpers</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/bookings-round-5/#finding-5.8">Bookings, finding 5.8</a>: Tests outside the matrix: already fixed by 4.2 before the round, on a kit the round did not use.</li>
+          <li><a href="/builds/register-round-4/#finding-4.2">Register, finding 4.2</a>: kitmutate names the failing tests outside the matrix, and testkit.SkipInMutationRun keeps them out.</li>
+          <li><a href="/builds/register-round-4/#finding-4.3">Register, finding 4.3</a>: A recipe for a list administrators keep, and kitlint&#39;s public-read helpers.</li>
+        </ul>
+      </li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">6:47 am</span> Circuit #59</p>
+        <p class="jr-event-title">kitlint: a provisional decision read to its end, and counted</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/register-round-4/#finding-4.5">Register, finding 4.5</a>: The unattended path covers per-table rules and matrix cells.</li>
+          <li><a href="/builds/register-round-4/#finding-4.6">Register, finding 4.6</a>: kitlint reads a provisional decision to its end.</li>
+        </ul>
+      </li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">6:47 am</span> Circuit #60</p>
+        <p class="jr-event-title">Design docs: a note on file uploads, and a roadmap</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/register-round-4/#finding-4.8">Register, finding 4.8</a>: A design note on file uploads, and a roadmap.</li>
+        </ul>
+      </li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">6:47 am</span> Gas #32</p>
+        <p class="jr-event-title">Clean-room round 4: starting offline, a wide table, the unattended path</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/register-round-4/#finding-4.4">Register, finding 4.4</a>: The README says how to start offline, and init.sh removes the template&#39;s remote.</li>
+          <li><a href="/builds/register-round-4/#finding-4.5">Register, finding 4.5</a>: The unattended path covers per-table rules and matrix cells.</li>
+          <li><a href="/builds/register-round-4/#finding-4.7">Register, finding 4.7</a>: Visually-hidden text no longer widens a table on a phone.</li>
+        </ul>
+      </li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">7:15 am</span> Circuit #57</p>
+        <p class="jr-event-title">Records added for someone else: create: on_behalf:&lt;role&gt;</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/bookings-round-5/#finding-5.7">Bookings, finding 5.7</a>: Booking on a member&#39;s behalf: already fixed by 4.1 before the round, on a kit the round did not use.</li>
+          <li><a href="/builds/register-round-4/#finding-4.1">Register, finding 4.1</a>: Records added for someone else: create: on_behalf:&lt;role&gt;, with who recorded it.</li>
+        </ul>
+      </li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">7:56 am</span> Gas #34</p>
+        <p class="jr-event-title">Kit v0.13.0 with signed identity in warn; recipes for records added for someone else, a list administrators keep, tests outside the matrix</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/register-round-4/#finding-4.1">Register, finding 4.1</a>: Records added for someone else: create: on_behalf:&lt;role&gt;, with who recorded it.</li>
+          <li><a href="/builds/register-round-4/#finding-4.3">Register, finding 4.3</a>: A recipe for a list administrators keep, and kitlint&#39;s public-read helpers.</li>
+        </ul>
+      </li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">9:01 am</span> Circuit #66</p>
+        <p class="jr-event-title">sqlitex: RetryBusy and IsBusy, and what an immediate transaction guarantees</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/bookings-round-5/#finding-5.1">Bookings, finding 5.1</a>: A race-safe booking recipe: immediate transactions, RetryBusy and IsBusy.</li>
+        </ul>
+      </li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">9:01 am</span> Circuit #68</p>
+        <p class="jr-event-title">testkit: tables with no owner column, explained, and an own cell on one refused</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/bookings-round-5/#finding-5.3">Bookings, finding 5.3</a>: testkit explains tables with no owner column.</li>
+        </ul>
+      </li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">9:01 am</span> Circuit #67</p>
+        <p class="jr-event-title">wallclock: the app&#39;s time zone, local times that refuse a change of the clocks, UTC stamps</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/bookings-round-5/#finding-5.2">Bookings, finding 5.2</a>: wallclock: the app&#39;s time zone, and local times that refuse a change of the clocks.</li>
+        </ul>
+      </li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">9:01 am</span> Circuit #65</p>
+        <p class="jr-event-title">kitlint: judge each SQL statement by its own table; read YAML and SQL comments after a value whole</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/bookings-round-5/#finding-5.5">Bookings, finding 5.5</a>: kitlint judges each SQL statement by its own table and reads comments whole.</li>
+        </ul>
+      </li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">9:02 am</span> Gas #38</p>
+        <p class="jr-event-title">init.sh keeps the links to the template</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/bookings-round-5/#finding-5.6">Bookings, finding 5.6</a>: init.sh removes the template&#39;s docs, and the removal guide covers the elements page.</li>
+        </ul>
+      </li>
+      <li class="jr-event">
+        <p class="jr-event-head"><span class="jr-time">12:47 pm</span> Gas #35</p>
+        <p class="jr-event-title">Clean-room round 5: bookings that must not overlap, dates and time zones, a week grid</p>
+        <ul class="jr-plain">
+          <li><a href="/builds/bookings-round-5/#finding-5.1">Bookings, finding 5.1</a>: A race-safe booking recipe: immediate transactions, RetryBusy and IsBusy.</li>
+          <li><a href="/builds/bookings-round-5/#finding-5.2">Bookings, finding 5.2</a>: wallclock: the app&#39;s time zone, and local times that refuse a change of the clocks.</li>
+          <li><a href="/builds/bookings-round-5/#finding-5.4">Bookings, finding 5.4</a>: A week grid in the template.</li>
+          <li><a href="/builds/bookings-round-5/#finding-5.6">Bookings, finding 5.6</a>: init.sh removes the template&#39;s docs, and the removal guide covers the elements page.</li>
+        </ul>
+      </li>
+    </ol>
+
+      </main>
+    </div><footer class="hb-footer">
+  <div class="hb-footer-inner">
+    <a href="/">The Build Journal</a>
+    <a href="/method/">How we keep the records</a>
+    <a href="https://southbay.backbar.run/">South Bay Sailing Club</a>
+  </div>
+</footer>
+<button class="hb-top" type="button" aria-label="Back to the top of the page" hidden>Top</button>
+    <p class="hb-toast" role="status" aria-live="polite"></p>
+<script defer src="/js/main.min.c3888f14a9fbc15a16770b9cacec82f199f8c06f790294f3900f598f3f126f4f.js" integrity="sha256-w4iPFKn7wVoWdwucrOyC8Zn4wG95ApTzkA9Zjz8Sb08="></script>
+    <script defer src="/js/flexsearch.bundle.min.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w="></script>
+    <script defer src="/en.search.min.2f532f66ae3146b162cd5ee7bc208bb3f8717e1d45002068126275969c240b4d.js" integrity="sha256-L1MvZq4xRrFizV7nvCCLs/hxfh1FACBoEmJ1lpwkC00="></script>
+<script defer src="/js/handbook.min.74192dc83b537ecc214593cda7fb0af1b10b3b6d4c6175b68ac7115e54869ddf.js" integrity="sha256-dBktyDtTfswhRZPNp/sK8bELO21MYXW2iscRXlSGnd8="></script>
+<script defer src="/js/copy.min.9d4896b5c63287d5979c08641bc492e265f62f6e9c624790a5b21323d01e3684.js" integrity="sha256-nUiWtcYyh9WXnAhkG8SS4mX2L26cYkeQpbITI9AeNoQ="></script></body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"
+  data-brand="atlas" data-brand-contract="2" data-material="sheet"
+  data-access="public"
+  data-section="investigations"
+  data-site-offline="true"
+  data-offline="true"
+  data-recent="true" data-kind="page"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/site.webmanifest" rel="manifest" />
+<title>Where the time goes on a one-processor server – How it was built</title>
+  <meta name="description" content="A measured waterfall of one request through Caddy, Interlock and a Circuit app on the smallest production server type, and the decisions that followed from it." /><link rel="canonical" href="https://journal.backbar.run/investigations/performance-2026-12/" itemprop="url" />
+
+<meta property="og:title" content="Where the time goes on a one-processor server">
+<meta
+  property="og:description"
+  content="
+    A measured waterfall of one request through Caddy, Interlock and a Circuit app on the smallest production server type, and the decisions that followed from it.
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://journal.backbar.run/investigations/performance-2026-12/"><meta property="article:section" content="investigations">
+
+<meta
+  property="article:published_time"
+  content="2026-12-08T00:00:00+00:00">
+
+
+<meta
+  property="article:modified_time"
+  content="2026-12-08T20:59:04+11:00">
+
+
+
+	<meta itemprop="name" content="Where the time goes on a one-processor server">
+	<meta itemprop="description" content="A measured waterfall of one request through Caddy, Interlock and a Circuit app on the smallest production server type, and the decisions that followed from it.">
+	<meta itemprop="datePublished" content="2026-12-08T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-08T20:59:04+11:00">
+	<meta itemprop="wordCount" content="1562">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Where the time goes on a one-processor server">
+	<meta name="twitter:description" content="A measured waterfall of one request through Caddy, Interlock and a Circuit app on the smallest production server type, and the decisions that followed from it.">
+
+    <link rel="preload" href="/css/compiled/main.min.9b5b3711709ccb2f17521ab236d0fd11e4f2664d887aad77f01bb7181b0324c6.css" as="style" integrity="sha256-m1s3EXCcyy8XUhqyNtD9EeTyZk2Ieq138Bu3GBsDJMY=" />
+    <link href="/css/compiled/main.min.9b5b3711709ccb2f17521ab236d0fd11e4f2664d887aad77f01bb7181b0324c6.css" rel="stylesheet" integrity="sha256-m1s3EXCcyy8XUhqyNtD9EeTyZk2Ieq138Bu3GBsDJMY=" />
+
+  
+
+
+
+
+
+
+<script src="/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  
+  <link rel="stylesheet" href="/brands/fonts/fonts.css" />
+  <link rel="preload" href="/brands/fonts/SourceSerif4-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/brands/fonts/Figtree-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/handbook.min.d4527bddab8c99fd203edc4a01846e302d13f996ba260b21ebb6515c19e17ae5.css" integrity="sha256-1FJ73auMmf0gPtxKAYRuMC0T&#43;Za6Jgsh67ZRXBnheuU=" />
+  <meta name="theme-color" content="#fcfcf9" />
+</head>
+<body class="hb">
+    <a class="hb-skip" href="#content">Skip to content</a><header class="hb-header">
+  <div class="hb-header-inner">
+    <a class="hb-home" href="/">The Build Journal</a>
+    <span class="jr-edition">South Bay &nbsp; / &nbsp; December 2026</span>
+    <button class="hb-menu-button" type="button" aria-expanded="false" aria-controls="hb-menu">Contents</button>
+  </div>
+</header>
+<div class="hb-backdrop" hidden></div>
+<nav id="hb-menu" class="hb-menu" aria-label="Site" hidden>
+  <div class="hb-menu-head">
+    <p class="hb-menu-title">The Build Journal</p>
+    <button class="hb-menu-close" type="button">Close</button>
+  </div>
+  
+<div class="hb-search" role="search">
+  <label class="hb-visually-hidden" for="hb-q-phone">Search the site</label>
+  <input id="hb-q-phone" class="hb-search-input" type="search" autocomplete="off" spellcheck="false"
+    placeholder="Search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="hb-q-phone-results" />
+  <button class="hb-kbd" type="button" tabindex="-1" aria-hidden="true">/</button>
+  <ul id="hb-q-phone-results" class="hb-results" role="listbox" hidden></ul>
+</div>
+
+  <div class="hb-recent" hidden>
+    <h2>Recently viewed</h2>
+    <ul></ul>
+  </div>
+  <ul class="jr-index">
+  
+    
+    
+    <li><a href="/builds/">Build records</a></li>
+    
+  
+    
+    
+    <li><a href="/apps/">The apps</a></li>
+    
+  
+    
+    
+    <li><a href="/make/">Make your own</a></li>
+    
+  
+    
+    
+    <li><a href="/learnt/">What Backbar learnt</a></li>
+    
+  
+    
+    
+    <li><a href="/rejected/">Rejected builds</a></li>
+    
+  
+    
+    
+    <li><a href="/investigations/" aria-current="location">Investigations</a></li>
+    
+  
+    
+    
+    <li><a href="/method/">How these records are kept</a></li>
+    
+  
+</ul>
+
+</nav>
+<div class="hb-progress" hidden><span></span></div>
+    <p class="hb-offline" role="status" hidden>
+      <span class="hb-offline-phone">This phone is offline. Pages saved for offline use are still available.</span>
+      <span class="hb-offline-device">This device is offline. Pages saved for offline use are still available.</span>
+    </p>
+    <div class="jr-home-body">
+      <main id="content" class="hb-main jr">
+        
+    <nav class="hb-crumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/investigations/">Investigations</a>
+</nav>
+
+<header class="hb-page-head hb-c1">
+  
+  <p class="hb-saved-note" hidden></p>
+  <h1>Where the time goes on a one-processor server</h1><p class="hb-lede">A measured waterfall of one request through Caddy, Interlock and a Circuit app on the smallest production server type, and the decisions that followed from it.</p>
+  <p class="hb-updated">Last updated <time datetime="2026-12-08">8 December 2026</time></p>
+</header>
+<details class="hb-toc-phone">
+  <summary>On this page</summary>
+  <div class="hb-toc-phone-body"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#what-was-measured">What was measured</a></li>
+    <li><a href="#the-waterfall">The waterfall</a></li>
+    <li><a href="#the-measurement-correction">The measurement correction</a></li>
+    <li><a href="#what-made-no-difference">What made no difference</a></li>
+    <li><a href="#figures-that-should-not-be-quoted">Figures that should not be quoted</a></li>
+    <li><a href="#what-was-not-measured">What was not measured</a></li>
+    <li><a href="#what-was-decided">What was decided</a></li>
+    <li><a href="#what-comes-next">What comes next</a></li>
+  </ul>
+</nav></div>
+</details>
+
+    <div class="content"><p>On 8 December 2026 the platform&rsquo;s maintainers measured the cost of one request at each layer of the stack, from a bare Go server to a durable SQLite write behind Caddy, Interlock and a Circuit app. This entry records what was measured, what was corrected along the way, and what was decided. Machine is the name of the server layer that runs Caddy, Interlock is the gateway that signs each person&rsquo;s identity, and Circuit is the framework the apps are built with.</p>
+<h2 data-hextra-search-id="what-was-measured">What was measured<span class="hx:absolute hx:-mt-20" id="what-was-measured"></span>
+    <a href="#what-was-measured" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The server under test was a Hetzner <code>cpx12</code>, which has one shared AMD EPYC-Genoa vCPU and 1,914 MB of memory, and it ran Ubuntu with kernel 6.8.0-155 and Docker 29.1.3. A separate <code>cpx22</code> in the same location generated the load, and it used between 2 and 5 seconds of CPU in each 20-second run, so it never limited the result. The server carried the production configuration wherever it could: the production Caddyfile preamble, the production Docker daemon settings, and the real Interlock image. Caddy was version 2.11.9.</p>
+<p>Each stage was run flat out on 32 persistent connections for the maximum, then searched downwards in steps of 10% of that maximum for the highest rate at which p99 latency stayed under 50 ms. CPU per request was read at 300 requests a second. The headline stages were run at least three times, and the variants were run in three interleaved rounds, because the host&rsquo;s speed drifted by 15% to 20% over the session.</p>
+<p>The run cost US$0.22: US$0.08 for the <code>cpx12</code> and US$0.14 for the <code>cpx22</code>, each billed for four hours. Both servers were deleted afterwards, and a full run takes about three and a half hours.</p>
+<h2 data-hextra-search-id="the-waterfall">The waterfall<span class="hx:absolute hx:-mt-20" id="the-waterfall"></span>
+    <a href="#the-waterfall" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The maximum is the median of every run, with the range beside it. CPU per request is user plus system time summed over every process on the server, flat out, and includes kernel network work charged to no process.</p>
+<div class="jr-table-scroll">
+  <table class="jr-data-table" tabindex="0">
+    <thead>
+      <tr>
+        <th scope="col">Stage</th>
+        <th scope="col" class="jr-align-right">Maximum requests a second</th>
+        <th scope="col" class="jr-align-right">Requests a second at p99 under 50 ms</th>
+        <th scope="col" class="jr-align-right">CPU per request (µs)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Go <code>net/http</code>, directly on the host</td>
+        <td class="jr-align-right">24,770</td>
+        <td class="jr-align-right">19,820</td>
+        <td class="jr-align-right">40</td>
+      </tr>
+      <tr>
+        <td>In Docker, bridge network, published port</td>
+        <td class="jr-align-right">19,899</td>
+        <td class="jr-align-right">15,920</td>
+        <td class="jr-align-right">50</td>
+      </tr>
+      <tr>
+        <td>Behind Caddy, plain HTTP</td>
+        <td class="jr-align-right">4,003</td>
+        <td class="jr-align-right">1,800</td>
+        <td class="jr-align-right">285</td>
+      </tr>
+      <tr>
+        <td>With TLS</td>
+        <td class="jr-align-right">3,555</td>
+        <td class="jr-align-right">1,410</td>
+        <td class="jr-align-right">278</td>
+      </tr>
+      <tr>
+        <td>With security headers</td>
+        <td class="jr-align-right">3,285</td>
+        <td class="jr-align-right">1,350</td>
+        <td class="jr-align-right">312</td>
+      </tr>
+      <tr>
+        <td>With compression</td>
+        <td class="jr-align-right">3,067</td>
+        <td class="jr-align-right">1,360</td>
+        <td class="jr-align-right">366</td>
+      </tr>
+      <tr>
+        <td>With the JSON access log</td>
+        <td class="jr-align-right">2,181</td>
+        <td class="jr-align-right">1,040</td>
+        <td class="jr-align-right">503</td>
+      </tr>
+      <tr>
+        <td>Interlock <code>forward_auth</code>, unsigned</td>
+        <td class="jr-align-right">1,321</td>
+        <td class="jr-align-right">540</td>
+        <td class="jr-align-right">713</td>
+      </tr>
+      <tr>
+        <td>Ed25519 signed identity</td>
+        <td class="jr-align-right">1,131</td>
+        <td class="jr-align-right">690</td>
+        <td class="jr-align-right">899</td>
+      </tr>
+      <tr>
+        <td>Ed25519 and ML-DSA-87</td>
+        <td class="jr-align-right">950</td>
+        <td class="jr-align-right">560</td>
+        <td class="jr-align-right">1,037</td>
+      </tr>
+      <tr>
+        <td>Circuit app, signature not checked</td>
+        <td class="jr-align-right">938</td>
+        <td class="jr-align-right">550</td>
+        <td class="jr-align-right">1,043</td>
+      </tr>
+      <tr>
+        <td>Circuit app verifies the signature</td>
+        <td class="jr-align-right">747</td>
+        <td class="jr-align-right">540</td>
+        <td class="jr-align-right">1,313</td>
+      </tr>
+      <tr>
+        <td>Indexed SQLite read, HTML page</td>
+        <td class="jr-align-right">419</td>
+        <td class="jr-align-right">270</td>
+        <td class="jr-align-right">2,313</td>
+      </tr>
+      <tr>
+        <td>Durable SQLite write</td>
+        <td class="jr-align-right">295</td>
+        <td class="jr-align-right">130</td>
+        <td class="jr-align-right">2,922</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>The search for the highest rate under 50 ms was a single pass for each stage, so each figure in that column is accurate to within one step of 10%. The maximum for the first Caddy stage ranged from 3,509 to 4,497 across its two runs, so the small differences between the TLS, headers and compression stages are within the spread.</p>
+<p>Four findings follow from the table.</p>
+<ul>
+<li>At the <code>forward_auth</code> stage, Caddy used 489 of 713 microseconds of CPU a request (69%), Interlock used 119 (17%) and the app used 82 (11%).</li>
+<li>The <code>forward_auth</code> hop costs about 210 microseconds of CPU a request. The cost was almost the same when a trivial Go handler replaced Interlock (1,315 requests a second against 1,321), so it lies in a second proxied request through Caddy and not in Interlock&rsquo;s work.</li>
+<li>A client that opens a new TLS connection for every request cut throughput from 2,510 to 864 requests a second, and added about 760 microseconds of CPU a request. No other change in the run came close to that.</li>
+<li>Rendering an indexed read as an HTML page cost 1,000 microseconds more than the stage before it, and a durable write cost a further 609. That is application work and not platform work.</li>
+</ul>
+<p>Steal time was 0.0% at every stage. At the <code>forward_auth</code> stage, 17.1% of CPU was system time and 14.5% was soft interrupts. Caddy, Interlock and the app opened no new connections in steady state, and the conntrack table held about 140 entries.</p>
+<h2 data-hextra-search-id="the-measurement-correction">The measurement correction<span class="hx:absolute hx:-mt-20" id="the-measurement-correction"></span>
+    <a href="#the-measurement-correction" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The first pass read Caddy&rsquo;s CPU from its init process. Docker&rsquo;s <code>init: true</code> makes <code>docker-init</code> the first process in the container, so Caddy&rsquo;s per-process CPU read near zero from the third stage onwards, and its system-call counts were invalid. Throughput, latency and whole-host CPU were not affected.</p>
+<p>The maintainers fixed the sampler and ran every Caddy stage again. Every CPU figure in this entry comes from the second pass, and throughput is the median of all passes.</p>
+<h2 data-hextra-search-id="what-made-no-difference">What made no difference<span class="hx:absolute hx:-mt-20" id="what-made-no-difference"></span>
+    <a href="#what-made-no-difference" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Every variant tried at the <code>forward_auth</code> stage moved throughput by 13% or less. The baseline alone ranged from 1,179 to 1,351 requests a second across three rounds, a spread of 14%.</p>
+<div class="jr-table-scroll">
+  <table class="jr-data-table" tabindex="0">
+    <thead>
+      <tr>
+        <th scope="col">Configuration</th>
+        <th scope="col" class="jr-align-right">Mean requests a second</th>
+        <th scope="col" class="jr-align-right">Against the baseline</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Baseline</td>
+        <td class="jr-align-right">1,267</td>
+        <td class="jr-align-right"></td>
+      </tr>
+      <tr>
+        <td>Docker userland proxy on</td>
+        <td class="jr-align-right">1,211</td>
+        <td class="jr-align-right">-4%</td>
+      </tr>
+      <tr>
+        <td>Caddy on the host network</td>
+        <td class="jr-align-right">1,335</td>
+        <td class="jr-align-right">+5%</td>
+      </tr>
+      <tr>
+        <td>Upstream keep-alive of 512 idle connections</td>
+        <td class="jr-align-right">1,267</td>
+        <td class="jr-align-right">0%</td>
+      </tr>
+      <tr>
+        <td>Compression off</td>
+        <td class="jr-align-right">1,278</td>
+        <td class="jr-align-right">+1%</td>
+      </tr>
+      <tr>
+        <td>Access log off</td>
+        <td class="jr-align-right">1,430</td>
+        <td class="jr-align-right">+13%</td>
+      </tr>
+      <tr>
+        <td>Log fields reduced</td>
+        <td class="jr-align-right">1,313</td>
+        <td class="jr-align-right">+4%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>Only the access log result is larger than the spread, and the security model does not allow the log to be switched off. The userland proxy is already off on the servers, so switching it on was a regression test. Caddy 2.11.7 and 2.11.9 differed by 2%, and a Caddy-to-Interlock hop over h2c differed by 2%, so neither is a reason to change.</p>
+<p>One variant was a clear loss: with the upstream pool limited to 8 idle connections, 38% of requests opened a new connection and throughput fell 27%. The default pool of 32 is enough for 32 requests in flight, and a pool of 512 measured the same.</p>
+<h2 data-hextra-search-id="figures-that-should-not-be-quoted">Figures that should not be quoted<span class="hx:absolute hx:-mt-20" id="figures-that-should-not-be-quoted"></span>
+    <a href="#figures-that-should-not-be-quoted" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Three earlier figures do not describe a one-processor server. These figures should not be quoted as server throughput.</p>
+<ul>
+<li>The container benchmark of 125,246 and 92,623 verifications a second, and 50,147 with the gateway limited to one CPU, was taken on a laptop with an eight-CPU virtual machine, with no TLS, no Caddy and no app. It measures Interlock&rsquo;s handler alone on a fast core. The same handler measured 12,213 verifications a second on the shared vCPU, with the load generator on the same core.</li>
+<li>The figure of 38,000 signed identities a second was calculated from a 26-microsecond benchmark inside a single process, and no request crossed a network. It is not a throughput.</li>
+<li>The first pass&rsquo;s Caddy CPU figures are superseded by the correction above.</li>
+</ul>
+<p>The end-to-end benchmark of 7 December used two separate Hetzner servers, TLS and keep-alive, and found 1,072 requests a second flat out. This run found 1,131 at the signed-identity stage, so the two agree.</p>
+<h2 data-hextra-search-id="what-was-not-measured">What was not measured<span class="hx:absolute hx:-mt-20" id="what-was-not-measured"></span>
+    <a href="#what-was-not-measured" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>HAProxy was not run. ML-DSA-87 verification in Circuit was not measured, because the Circuit stages verified the Ed25519 assertion only. Real browsers were not reproduced, so the two extremes of all-persistent and all-fresh connections are bounds and not predictions. Cost per configuration was allocated by load-seconds and not billed.</p>
+<h2 data-hextra-search-id="what-was-decided">What was decided<span class="hx:absolute hx:-mt-20" id="what-was-decided"></span>
+    <a href="#what-was-decided" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The maintainers decided to keep each of the following.</p>
+<ul>
+<li><strong>Caddy as the only public listener.</strong> Caddy provides the certificate automation, the route renderer, the guards and the audit tooling that the rest of the platform depends on.</li>
+<li><strong>Docker bridge networking.</strong> Host networking gained between 5% and 13%, which is inside the spread, and it removes the per-app network isolation that the audits rely on.</li>
+<li><strong>The audit log.</strong> Switching it off gained 13%, and reducing its fields gained 4%. Both remove audit evidence.</li>
+<li><strong>The auth architecture.</strong> Interlock stays a separate process, each decision is checked on every request, and apps trust only the gateway&rsquo;s headers. Caching Interlock&rsquo;s decision in Caddy would remove the hop, but a cached allow would outlive a removal, and that would end immediate revocation.</li>
+</ul>
+<p>The maintainers considered two changes and declined both for now.</p>
+<ul>
+<li><strong>nginx in place of Caddy.</strong> With the same dummy gateway and echo app, nginx served 1.5 to 2.1 times as many requests as Caddy and used about a third of the proxy CPU (2,032 requests a second with a JSON log, and 2,818 without, against Caddy&rsquo;s 1,315). Replacing Caddy would be a migration of the certificates, the renderer, the guards and the audit tooling, and the result is a figure from a stripped-down arrangement and not from a measured workload. The maintainers will reconsider it if a measured estate workload shows that the proxy, and not the apps, limits how quickly people are served. HAProxy would be measured first.</li>
+<li><strong>Unix sockets between Caddy and Interlock.</strong> The change gained about 10% (1,479 requests a second against 1,343) in two rounds, which is inside a spread of about 14%. It would replace network isolation on that hop with filesystem permissions, and it would need a new rule in the compose audit and a socket listener in Interlock. The maintainers will reconsider it if a measured gain well beyond the spread appears on a realistic workload. It would not extend to the apps.</li>
+</ul>
+<h2 data-hextra-search-id="what-comes-next">What comes next<span class="hx:absolute hx:-mt-20" id="what-comes-next"></span>
+    <a href="#what-comes-next" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The next three pieces of work are user-perceived responsiveness, app memory and realistic estate workloads. This run measured throughput and CPU on a synthetic load, and it does not say how many people a server can serve at once. This entry draws no conclusion about numbers of users, because the report it summarises draws none.</p>
+</div>
+    <div class="hb-actions">
+  <button class="hb-print" type="button">Print this page</button>
+  <button class="hb-copy-page" type="button">Copy a link to this page</button>
+</div>
+
+
+      </main>
+    </div><footer class="hb-footer">
+  <div class="hb-footer-inner">
+    <a href="/">The Build Journal</a>
+    <a href="/method/">How we keep the records</a>
+    <a href="https://southbay.backbar.run/">South Bay Sailing Club</a>
+  </div>
+</footer>
+<button class="hb-top" type="button" aria-label="Back to the top of the page" hidden>Top</button>
+    <p class="hb-toast" role="status" aria-live="polite"></p>
+<script defer src="/js/main.min.c3888f14a9fbc15a16770b9cacec82f199f8c06f790294f3900f598f3f126f4f.js" integrity="sha256-w4iPFKn7wVoWdwucrOyC8Zn4wG95ApTzkA9Zjz8Sb08="></script>
+    <script defer src="/js/flexsearch.bundle.min.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w="></script>
+    <script defer src="/en.search.min.2f532f66ae3146b162cd5ee7bc208bb3f8717e1d45002068126275969c240b4d.js" integrity="sha256-L1MvZq4xRrFizV7nvCCLs/hxfh1FACBoEmJ1lpwkC00="></script>
+<script defer src="/js/handbook.min.74192dc83b537ecc214593cda7fb0af1b10b3b6d4c6175b68ac7115e54869ddf.js" integrity="sha256-dBktyDtTfswhRZPNp/sK8bELO21MYXW2iscRXlSGnd8="></script>
+<script defer src="/js/copy.min.9d4896b5c63287d5979c08641bc492e265f62f6e9c624790a5b21323d01e3684.js" integrity="sha256-nUiWtcYyh9WXnAhkG8SS4mX2L26cYkeQpbITI9AeNoQ="></script></body>
+</html>

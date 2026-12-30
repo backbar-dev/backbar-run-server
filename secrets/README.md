@@ -1,0 +1,80 @@
+# Secrets
+
+Every secret this server needs is kept here, encrypted with
+[SOPS](https://github.com/getsops/sops) and [age](https://age-encryption.org),
+and committed. At each deploy the root-run wrapper decrypts the files with the
+server's key and writes the plaintext files Compose already reads:
+
+| Encrypted file | Rendered on the server as |
+|---|---|
+| `secrets/.env.sops` | `.env` (the root file: `DOMAIN` and the gateway secrets) |
+| `secrets/apps/<app>/.env.sops` | `apps/<app>/.env` |
+| `secrets/backup/config.env.sops` | `/etc/restic/config.env` |
+| `secrets/backup/services/<name>.env.sops` | `/etc/restic/services/<name>.env` |
+| `secrets/recovery.sops` | never rendered; holds the inventory for a rebuild |
+
+The design, the deploy flow and the rebuild drill are in
+`scaffold/docs/13-secrets.md`. CI fails if a file under this directory is not
+fully encrypted or if a plaintext env file is ever tracked.
+
+## Putting the keys in
+
+Two public keys go into `.sops.yaml` before any secret is written: the
+owner's and the recovery key's. Only the public halves are recorded there. No
+private key is committed, placed in CI or copied to a Renovate runner.
+
+1. The owner key belongs to this server alone. It is a hybrid post-quantum
+   key in `~/.config/sops/age/backbar-run.txt` on the owner's computer, which
+   `age-keygen -pq` creates. Name that file for each command that opens a
+   secret, because the tools look for a general key otherwise:
+   `SOPS_AGE_KEY_FILE=~/.config/sops/age/backbar-run.txt bash scripts/set-app-secret.sh ...`
+2. The recovery key is also a hybrid key, and is kept only in the password
+   manager.
+
+Replace the placeholders in `.sops.yaml` with those public keys and commit.
+The third key is the server's own. Bootstrap creates it on the server, and
+`scripts/provision.sh` adds the server's public key to the secrets rule and
+re-encrypts the server files. It leaves `secrets/recovery.sops` for the
+owner and recovery keys only. The resulting commit must reach `main` before
+provisioning continues.
+The public half is also kept on the server in `/etc/vps-scaffold/age/key.pub`.
+
+## Writing a secret
+
+Work on the laptop, in the server repo. Set one value at a time with the
+helper, which reads it from stdin or an unseen prompt and never prints it:
+
+```bash
+printf '%s' example.org | bash scripts/set-app-secret.sh --root DOMAIN
+openssl rand -hex 32 | bash scripts/set-app-secret.sh auth SESSION_SECRET
+bash scripts/set-app-secret.sh --prompt auth SMTP_PASSWORD
+```
+
+`--root` writes the root `.env`; an app name writes that app's file and must
+have an `apps/<app>/` folder; `--backup <service>` and `--backup-config`
+write the restic settings. The first deploy needs at least `DOMAIN`. To edit
+several values at once, SOPS opens your editor on the decrypted text and
+re-encrypts it on save:
+
+```bash
+sops --input-type dotenv --output-type dotenv secrets/apps/<app>/.env.sops
+```
+
+Commit the file signed and push. The next deploy renders it, and a file that
+fails to decrypt stops the deploy before any container is touched. Never edit
+a `.env` file on the server, because the next deploy overwrites it.
+
+A rebuild uses `ansible/inventory.yml` and the encrypted host settings in
+`secrets/host/` if the tracked inventory exists. Otherwise, it reads the
+inventory sealed in `secrets/recovery.sops`.
+`bash scripts/setup.sh seal-inventory` stores the current `ansible/hosts`
+there, and `provision.sh` does it at the end of each run.
+
+This repository is public. Anyone can keep a copy of these encrypted files, and
+can read the names of the settings and the length of each value.
+
+## Retiring a key
+
+Retiring a key, or suspecting one has been exposed, means rotating every
+secret it could decrypt, not only re-encrypting the files. Git history keeps
+the old ciphertext, and the old key still opens it.

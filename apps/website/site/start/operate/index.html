@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>The crew log after an update · Backbar</title>
+  <link rel="stylesheet" href="/css/preparation.min.721f1d46f4efac26ab2a8bab9074cf46dac846f6166cff0883c69a436d017b5e.css">
+</head>
+<body class="prepare practical">
+<a class="jump" href="#reading">Skip to the guide</a>
+<header class="top">
+  <div class="width line">
+    <a href="/" class="brand" aria-label="Backbar home">
+      <svg width="43" height="27" viewBox="0 0 132 80" aria-hidden="true"><path d="M4 66 H26 L33 30 C35 20 41 16 53 15 L99 10 L105 57 C106 63 109 66 116 66 H128" fill="none" stroke="#F2D14B" stroke-width="9"/></svg>
+      backbar
+    </a>
+    <div class="job-links">
+      <a href="/#guides" class="job-home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg>
+All guides</a>
+      
+    </div>
+  </div>
+</header>
+
+<div class="width task">
+  <main id="reading" tabindex="-1">
+    <div class="task-intro">
+      <div>
+        <p class="task-role">Operate</p>
+        <h1>The crew log after an update</h1>
+      </div>
+      <svg viewBox="0 0 66 66" aria-hidden="true" stroke="#152440" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><rect x="6" y="10" width="54" height="50" rx="9" fill="#152440"/><rect x="6" y="5" width="54" height="50" rx="9" fill="#ff7a6b"/><path fill="none" d="M22 22a14 14 0 1 1-3 15M21 15v10h10M33 23v10l6 4"/></svg>
+
+    </div>
+    <p class="lede">Check which version the crew can open and when the last backup succeeded.</p>
+    <div class="body"><h2 id="the-live-page">The live page</h2>
+<p>Once the operator has installed the reviewed update, use <a href="https://github.com/backbar-dev/cli#getting-started" target="_blank" rel="noopener">the Backbar command line tools</a> in the app repository. Replace <code>APP_HOST</code> with the host name and <code>APP_COMMIT</code> with the published app commit.</p>
+<pre><code>backbar deploy wait --url https://APP_HOST/ --release APP_COMMIT --require-2xx
+</code></pre>
+<p>The public page must return a successful response and the expected <code>X-Release</code> header. A sign-in page cannot confirm the app version.</p>
+<h2 id="the-servers-record">The server’s record</h2>
+<p>In the server repository, use the configured administrator connection. Detailed checks need passwordless sudo for the read commands.</p>
+<pre><code>backbar status
+</code></pre>
+<p>Check the deployed server commit. If you see <strong>held commit</strong> or <strong>changes held</strong>, leave the hold in place and report it to the operator.</p>
+<p>In <code>backbar status --json</code>, compare the app’s <code>revision</code> and <code>pinned_digest</code> in the manifest with the app commit and digest the maker supplied. Keep the report private.</p>
+<h2 id="the-last-good-backup">The last good backup</h2>
+<p>Under <strong>Backups as of</strong>, check the inspection time. Compare <strong>Latest run</strong> with <strong>Last success</strong> for the whole job. Then check each expected copy’s last success and whether it was overdue at inspection.</p>
+<p>If a copy is missing or overdue, or you cannot confirm a recent backup, ask the administrator to check before making changes.</p>
+<h2 id="the-next-update">The next update</h2>
+<p>Keep the current image digest and a test record. Hold the release if the previous version cannot read and write the updated data.</p>
+<p>After deployment, repeat the checks and reopen the record. If the app is unhealthy, check which version is running. Account for saves made during the update before restoring a backup.</p>
+<h2 id="a-move-to-another-host">A move to another host</h2>
+<p>If the club moves Ferry log off Backbar, follow <a href="https://github.com/backbar-dev/gas/blob/main/docs/STANDALONE.md#bringing-the-data-from-the-platform" target="_blank" rel="noopener">the Gas instructions for moving the data</a>. Pause edits. Compare the last crossing in the original database with the copy you plan to restore. If the note number or UTC time differs, stop and check the next snapshot.</p>
+<p>After the move, open the note on the new host. Keep edits paused until you’ve checked the last save and who can read it. Resume work on the new host only.</p>
+</div>
+    
+  </main>
+  <aside aria-label="In this guide">
+    <h2>In this guide</h2>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-live-page">The live page</a></li>
+    <li><a href="#the-servers-record">The server’s record</a></li>
+    <li><a href="#the-last-good-backup">The last good backup</a></li>
+    <li><a href="#the-next-update">The next update</a></li>
+    <li><a href="#a-move-to-another-host">A move to another host</a></li>
+  </ul>
+</nav>
+  </aside>
+</div>
+</body>
+</html>

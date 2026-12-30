@@ -1,0 +1,18 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>How it was built – Rejected builds</title>
+    <link>https://journal.backbar.run/rejected/</link>
+    <description>Recent content in Rejected builds on How it was built</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-AU</language>
+    
+	  <atom:link href="https://journal.backbar.run/rejected/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+      
+        
+      
+    
+    
+  </channel>
+</rss>

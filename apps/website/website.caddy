@@ -1,0 +1,20 @@
+# The homepage shares the bare domain with the sign-in check in apps/holding.
+# scaffold-lint: public -- The Build Journal is public in full, with no editor or accounts.
+journal.{$DOMAIN} {
+	route {
+		import public_route
+		reverse_proxy website:8081 {
+			import strip_public
+		}
+	}
+}
+
+# scaffold-lint: public -- Public club export only. No members' handbook, account or editor.
+southbay.{$DOMAIN} {
+	route {
+		import public_route
+		reverse_proxy website:8082 {
+			import strip_public
+		}
+	}
+}

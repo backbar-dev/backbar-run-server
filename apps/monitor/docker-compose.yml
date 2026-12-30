@@ -1,0 +1,52 @@
+# Monitor: the club's public evidence pages (monitor.<domain>), from
+# backbar-dev/monitor's deploy/apps/monitor, with the image pinned by digest
+# (Renovate proposes each new one) and the evidence folder bound read-only.
+services:
+  monitor:
+    image: ghcr.io/backbar-dev/monitor:main@sha256:61c8ce7758fd7339709d13e69e65b75c3d28d13c56489e03ac528b98eaebc4e5
+    restart: unless-stopped
+    # Set both public addresses before the first deploy. Setup creates
+    # settings for the gateway and ntfy, so Monitor has no .env yet.
+    environment:
+      PUBLIC_URL: https://monitor.backbar.run
+      SITE_ORIGIN: https://backbar.run
+    # CIS Docker section 5 hardening. The audit and CI check every line.
+    user: "65532:65532"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    # A later deploy can supply optional settings from the encrypted file.
+    env_file:
+      - path: ./.env
+        required: false
+    volumes:
+      - monitor_data:/data
+      # The host collector's public snapshots, read-only. Monitor reads
+      # nothing else from the host: no Docker socket, no /proc, no logs and
+      # no secrets. The scaffold's monitor-collector role writes this
+      # folder (monitor_collector_enabled in the inventory); until it is on,
+      # the folder is empty and every page says the evidence is not yet
+      # published.
+      - /var/lib/backbar-monitor/public:/evidence:ro
+    # A person waits on this app, so it does not swap (see the scaffold's
+    # docs/04-server-repo.md). Raise the limit only after measuring.
+    cgroup_parent: vps-noswap.slice
+    mem_limit: 128m
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD", "/app", "-healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      # Failures in this window are forgiven. On a one-vCPU server a deploy
+      # that starts several containers at once can delay this app's first
+      # answer by minutes, so the window covers the slowest start.
+      start_period: 120s
+    # No ports: Caddy reaches the app on its generated proxy network.
+
+volumes:
+  monitor_data:
