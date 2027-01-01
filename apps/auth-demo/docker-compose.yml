@@ -24,6 +24,7 @@ services:
       - DEFAULT_REDIRECT=https://requests.demo.backbar.run/requests
       - EMAIL_BACKEND=capture
       - OTP_LENGTH=6
+      - DISPLAY_TIMEZONE=Australia/Melbourne
       - GOMEMLIMIT=100MiB
       - DEMO_PERSONA_ROLES_FILE=/etc/vps-auth/account-roles.tsv
       - APP_ROLES_FILE=/etc/vps-auth/app-roles.tsv

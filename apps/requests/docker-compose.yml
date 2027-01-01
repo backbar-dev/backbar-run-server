@@ -11,7 +11,7 @@
 # scaffold-proxy-subnet: 10.232.131.0/24
 services:
   requests:
-    image: ghcr.io/backbar-dev/requests:main@sha256:80c14553f7c8a2f8c27093aaeb02bff51ca52356132859c24f7effdc0b451d07
+    image: ghcr.io/backbar-dev/requests:main@sha256:c93c90c6ecf5a12a088403af5a241645efbe859d99cba0119836e8c51bd2d5df
     restart: unless-stopped
     labels:
       # A promise that the previous release still works on the data this

@@ -1,8 +1,8 @@
 {
   "format": "backbar.block-landing-build/1",
   "source_repository": "https://github.com/backbar-dev/website",
-  "source_base": "ec9c042f564d6e8563242c70f2f4e7f233699033",
-  "source_status": "published source commit",
+  "source_base": "9f91b5cd112118e64c8ce2a8c8daf1770e728abf",
+  "source_status": "clean checkout",
   "source_sha256": {
     ".github/CODEOWNERS": "81a73aed49df15c9d3cd051caddcba88013dc4ec1f92fcf830cc29d278bfff92",
     ".github/workflows/ci.yml": "15094ecdaab9a4485b28ce2f9b450cb621c3317d4ae6e7e3d9b2c3678b7ac57d",
@@ -13,7 +13,7 @@
     "CLAUDE.md": "969fb3c54e6a6d447aeba3198591d23c47db19d578c81cc66227c1093ad92502",
     "LICENSE": "516476e10e2fd8dea141c3f84fa4ecbe47567c51a56cbe3d90461f129b35b03d",
     "Makefile": "c80d92988a9361e6cc53a1d3b5814b1a3967ad6c7bbd8bf439b0d8f01ce6d6e7",
-    "README.md": "24fea44a1ba09917c44ea37a85395cf4e3f47dba713f4a6b691ca27be1b62bc8",
+    "README.md": "ef3aff0f8d606d63c217687679bc03f0eb35c7987505d296de422bbeb83c1868",
     "STRINGS.md": "c30ddeb6903465006330eb30b13273d97ca040db78c61ff8b3cc71560b22ac78",
     "VENDOR.md": "d3229bc3db7d663e7f0f6a6005d56621e458055998762cf245ba48642d11144c",
     "_vendor/github.com/backbar-dev/label/brands/atlas/brand.css": "adeaa5b4825e7718e9afde397e090848ddce42547828ef6ad82a01ddc1f43eef",
@@ -88,7 +88,7 @@
     "assets/css/handbook.css": "afa7a63281e21aa5292763e24865624b6c1cec76f292363c01adc80642b67ee7",
     "assets/css/landing.css": "f78f18460df39f1895332e95bbc71597c5356112c3be91bf14859219e189413c",
     "assets/css/preparation.css": "bad58dd89d2f744cc954aca577ff8745ed141d8d3f181658c55dc5c0ff437e03",
-    "assets/css/recovery.css": "c273b50ef1a1d04a00cdbc3f64974bbb082839a4f106fd96d5eef47be372bc6f",
+    "assets/css/recovery.css": "69b4757d95ff556066a38496b383775d8276e69591afd66f4ac96fc13c313925",
     "assets/fonts/waveform/AtkinsonHyperlegibleNext-Variable.woff2": "18b2a1a39a2fa298b0ba5390aca68462669826c90925656f1c1f6796e0e1bbaf",
     "assets/fonts/waveform/Figtree-Variable.woff2": "4ba7d3d096695818fe0686be4f1e82c6b05134e18a22260336130335027462dd",
     "assets/fonts/waveform/SourceSans3-Variable.woff2": "19143dca075972bc84e3fd9eab7416dd40cc565dccb2435a044bdfabe060c7d5",
@@ -117,7 +117,7 @@
     "content/start/infrastructure/verification/index.md": "bed2fa9f6c846f8bb204fd03774dec769b811cc4838546432735c3b29a7bc53e",
     "content/start/operate/index.md": "d26ed4f74166153ae410a6885e4e797f3a63497a35f741b227a84ba3a3e5063d",
     "content/start/organisation/index.md": "12b8b3db458b06482a1ebaa9cf81f0f23d672fc7fad5429c2e04ad05d17850a5",
-    "content/start/recovery/index.md": "c42371d37ffa9c8af29f65faa89790fdad96ba54f44c3ff305cf5bb0f3326335",
+    "content/start/recovery/index.md": "99ab8f0caa22993d09f2b3434547a95fe6450763ff0c4a126b79ee4b7c8719a4",
     "data/site.json": "b15f6c75d5fa78e014f41032ab3a29e457f2a86d03a2d5b183bae7cc8e5248ba",
     "deploy/apps/website/.env.example": "418c60f0ab1c163aa71490a016f7a93a6c302aa1e545fe90c22eb71740a16249",
     "deploy/apps/website/Caddyfile": "989eba7a5cde039595350d1dcdce8a63fe142d4a318075c76323fe98308329b4",
@@ -128,7 +128,7 @@
     "docs/DECISIONS.md": "4dffab48bf690dc8f8c81012ad7fc725efdcbee15b8fd814df4a7cbced54411f",
     "docs/DEPLOYING.md": "797a5f887e40d2c003d24878bb4ffd00b6d401a968007d4cfc21cbcababa00bc",
     "docs/LANDING-TRIAL.md": "f8dba3c25e3c8bca395f21469e07b27667938c9fdb9618cf1fe443f563e15b14",
-    "docs/LANDING.md": "fa78e79bc92c16ad64e7206d43d3cffc0752b57e7fb5740d8ba2263422118715",
+    "docs/LANDING.md": "518ba913d36e92ea371180b81ca97f864b583bc2b652921985989458e82678fd",
     "draft-assets/handbook-logo.svg": "2e4b825bf1fe6026432d3c1b451fdb580f0b6c1942192d7b995a17071333e8fd",
     "draft-content/_index.md": "b012f15801ebc455990e64268c0409d1803e432de876ead14145f37f878bf9da",
     "draft-content/explore/_index.md": "a40cdfabd17015c85d543ef3fa35dec9dd3ae09437955ff0e7ee06bd0528dcbf",
@@ -220,7 +220,7 @@
     "requirements.txt": "9bff6c09df72f1166b9b78aa8c6877c0dc761b99f462c64fece35ae4883b5686",
     "scripts/doctor.sh": "4861a915141f25e948028319995675d0f72ef7229358125d5d6a301e1312f127",
     "scripts/install-tools.sh": "f3e28875853c5b562695c16fce37d04c199dfb90ba57c3ceb64d07fbd554b85e",
-    "scripts/landing-bundle.py": "c3a4e4c49cf75b9b800736a2806445c164012cc5ca0cd9a9fef8085092e3ccad",
+    "scripts/landing-bundle.py": "f3303be65d0ff000d2975156b9873b0cda71467c4223f36d53363494b156d4fa",
     "scripts/site.py": "15b438ec345eb2cb8f47680786d37dd6f64274fde3c9726e1d090b853cfa7921",
     "site.yaml": "ccc48e83acd643e6369c22dec85dacfbb2f41c8f30f757472c602afa51031c86",
     "static/apple-touch-icon.png": "7b6b9cc174aa3db6431f19141ff0c8546f20e7f5637235795b00c4a594f61c17",
@@ -449,15 +449,11 @@
   "hugo_version": "0.173.2",
   "font_source": "e5687fc00b7a02f9a2ec5df58725333ef58aed71",
   "icon_source": "09abc7fbfa048ebd0403dd6bd72ca98d06730b27",
-  "runtime_image": "caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
   "files_sha256": {
-    ".env.example": "418c60f0ab1c163aa71490a016f7a93a6c302aa1e545fe90c22eb71740a16249",
-    "Caddyfile": "bb1193992cc8ff32f1ca1927c3832588c8187b5dcf598435d9f6d9e2b46127cb",
-    "docker-compose.yml": "c77aea795067ca3e123543cefbe6437d470d4b38cb0a903ad9af43a5561ac607",
     "site/apple-touch-icon.png": "7b6b9cc174aa3db6431f19141ff0c8546f20e7f5637235795b00c4a594f61c17",
     "site/css/landing.min.062bdc73c97f46a2c336ce1d5c6978ae959bb89aa6ea1ee24adc1120e71cb283.css": "062bdc73c97f46a2c336ce1d5c6978ae959bb89aa6ea1ee24adc1120e71cb283",
     "site/css/preparation.min.721f1d46f4efac26ab2a8bab9074cf46dac846f6166cff0883c69a436d017b5e.css": "721f1d46f4efac26ab2a8bab9074cf46dac846f6166cff0883c69a436d017b5e",
-    "site/css/recovery.min.84f8f1a51856fa5d3cef352eeaeae44a5c566f440b4eab0e598b940ed8620930.css": "84f8f1a51856fa5d3cef352eeaeae44a5c566f440b4eab0e598b940ed8620930",
+    "site/css/recovery.min.ad4cc2d884abc0474f3b26940dcaccb30324cacbeb9107e414c9d41e82304350.css": "ad4cc2d884abc0474f3b26940dcaccb30324cacbeb9107e414c9d41e82304350",
     "site/fonts/waveform/AtkinsonHyperlegibleNext-Variable.18b2a1a39a2fa298b0ba5390aca68462669826c90925656f1c1f6796e0e1bbaf.woff2": "18b2a1a39a2fa298b0ba5390aca68462669826c90925656f1c1f6796e0e1bbaf",
     "site/fonts/waveform/Figtree-Variable.4ba7d3d096695818fe0686be4f1e82c6b05134e18a22260336130335027462dd.woff2": "4ba7d3d096695818fe0686be4f1e82c6b05134e18a22260336130335027462dd",
     "site/fonts/waveform/OFL-atkinson-hyperlegible-next.txt": "474a034e99845062f661855caaa505880d0e9009deddc2727a92795eab374955",
@@ -484,8 +480,7 @@
     "site/start/infrastructure/verification/index.html": "736845f38478967d5363b916cd797d68a7855c2fbe53a9a020c64a0ec940b3ea",
     "site/start/operate/index.html": "998f3cdaa2e802a95d1ee5e31a9efdce2ff0bc18ffe8e9e4fd82fdac5de239eb",
     "site/start/organisation/index.html": "cb0d3541fac4e4306083e60510a34066a9267137a9b163d1f31275eff9b02a61",
-    "site/start/recovery/index.html": "027be319f8c199aa7d141d438f7f3fc6909965a818b41d4e83057fce13f31925",
-    "website.caddy": "cfa5669ddcdc42dfd5d1cb4e7dc2015d0844c3de4155317afc06cce48dd9d02c"
+    "site/start/recovery/index.html": "c5c7bac73c0e6738c2286eb379d2ae493941890601db913ba3f79d57c7406728"
   },
-  "source_commit": "ec9c042f564d6e8563242c70f2f4e7f233699033"
+  "source_commit": "9f91b5cd112118e64c8ce2a8c8daf1770e728abf"
 }
