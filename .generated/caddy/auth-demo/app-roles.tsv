@@ -30,6 +30,7 @@ register	admin	Administrator	register.demo.backbar.run
 @path	register	/admin/loans/overdue	admin
 @path	register	/admin/categories	admin
 @path	register	/admin/locations	admin
+@path	register	/reservations	user
 @path	register	/categories	user
 @path	register	/locations	user
 @open	register	/healthz	container health check
@@ -45,6 +46,7 @@ register	admin	Administrator	register.demo.backbar.run
 @path	register	/admin/locations/*	admin
 @path	register	/report-damage/*	user
 @path	register	/admin/assets/*	admin
+@path	register	/reservations/*	user
 @path	register	/admin/loans/*	admin
 @path	register	/assets/*	user
 @path	register	/faults/*	user

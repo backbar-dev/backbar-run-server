@@ -1,4 +1,4 @@
-# The app's own deploy/apps/register at 2a78cda0, with its image pinned and the
+# The app's own deploy/apps/register at 9d9acaaf, with its image pinned and the
 # settings of the shared demonstration.
 #
 # The line below gives the app's proxy network a fixed subnet of its own.
@@ -11,7 +11,7 @@
 # scaffold-proxy-subnet: 10.232.167.0/24
 services:
   register:
-    image: ghcr.io/backbar-dev/register:main@sha256:304dbd758700f7289d3293c6fd226090ae72fde499f64810bbf37aeec59ae240
+    image: ghcr.io/backbar-dev/register:main@sha256:5bc30f3353c5774c46e65a42b1111120b53e5562e73287fb4fbd2a92625a33e2
     labels:
       vps-scaffold.demo.prepare: "-demo-data"
     restart: unless-stopped
