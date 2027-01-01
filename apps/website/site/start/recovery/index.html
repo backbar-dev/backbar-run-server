@@ -6,10 +6,11 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <title>Recovery trials · Backbar</title>
-  <meta name="description" content="We broke an app, tried an update that asked for more access and rebuilt a server from backup. Here’s what happened in three separate tests.">
+  <meta name="description" content="We tested a broken update, a change in access and a server rebuild.">
   <link rel="canonical" href="https://backbar.run/start/recovery/">
   <link rel="icon" href="/images/waveform/icon.1b9bb784e2650ceadd165d8b647b6d9fae8266a70604831d4fbd5c7788630227.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/recovery.min.ad4cc2d884abc0474f3b26940dcaccb30324cacbeb9107e414c9d41e82304350.css" integrity="sha256-rUzC2ISrwEdPOyaUDcrMswMkysvrkQfkFMnUHoIwQ1A=">
+  <link rel="stylesheet" href="/css/recovery.min.035ca5a7b4d4b62980198ac24fdabdb145b5282eccc3a0fa3cb783bc3d99a5ee.css" integrity="sha256-A1ylp7TUtimAGYrCT9q9sUW1KC7Mw6D6PLeDvD2Zpe4=">
+  <script src="/js/backbar.min.101bbf150820e2c1e421f58192f0d6311fde19492a30ff9e595dbe706d60e9b7.js" integrity="sha256-EBu/FQgg4sHkIfWBkvDWMR/eGUkqMP&#43;eWV2&#43;cG1g6bc=" defer></script>
 </head>
 <body>
   <header>
@@ -22,47 +23,102 @@
 </a>
     </nav>
     <div class="intro">
-      <p>Recovery trials</p>
-      <h1>What happens when something goes wrong?</h1>
-      <p>We broke an app, tried an update that asked for more access and rebuilt a server from backup. Here’s what happened in three separate tests.</p>
+      <h1>Recovery trials</h1>
+      <p>We tested a broken update, a change in access and a server rebuild.</p>
     </div>
   </header>
   <main>
     
-      <article>
-        
-<svg class="scene" viewBox="0 0 208 176" width="208" height="176" fill="none" stroke="#142541" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-  <path d="m8 120 96 50 96-50-96-50Z" stroke="#a5b5cc" stroke-width="1.5" stroke-dasharray="2 6"/>
-  <path d="M18 98v13q0 5 6 8l74 38q6 3 12 0l74-38q6-3 6-8V98" fill="#142541"/>
-  <path d="m24 92 74-38q6-3 12 0l74 38q12 6 0 12l-74 38q-6 3-12 0l-74-38q-12-6 0-12Z" fill="#e6eff9"/>
-  <path d="m33 114 24 12m5 2 6 3" stroke="white"/>
-  <path d="m169 118 2-1m5-2 2-1" stroke="#5be08a"/>
-  
-    <g transform="translate(61 79) matrix(1 .51 -1 .51 0 0)">
-      <rect x="-21" y="-21" width="42" height="42" rx="6" fill="#5be08a"/>
-      <path d="m-10 0 7 7L10-8" stroke-width="4"/>
-    </g>
-    <g transform="translate(143 79) matrix(1 .51 -1 .51 0 0)">
-      <rect x="-21" y="-21" width="42" height="42" rx="6" fill="#ff8979"/>
-      <path d="m-8-8 16 16M8-8-8 8" stroke-width="4"/>
-    </g>
-    <path d="M145 45a43 35 0 0 0-85 5" stroke-width="5"/>
-    <path d="m44 38 15 16 18-15" stroke-width="5"/>
-  
-</svg>
+      
+      
+<article class="replay" aria-labelledby="trial-title" data-replay>
+  <div class="replay-top">
+    <h2 id="trial-title">An update broke the public page</h2>
+    <span>Recorded trial · 30 December 2026</span>
+  </div>
+  <div class="player">
+    <div class="route" aria-hidden="true">
+      <svg viewBox="0 0 400 180" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <g class="visitor">
+          <rect x="8" y="52" width="96" height="72" rx="9"/>
+          <path d="M9 70h94M20 61h2m7 0h2m7 0h2"/>
+          <path class="page-copy" d="M25 85h61m-61 12h43m-43 12h29"/>
+          <path class="page-error" d="m46 87 20 20m0-20-20 20" stroke-width="5"/>
+          <text x="56" y="151">Visitor</text>
+        </g>
+        <g class="version old">
+          <path class="line" d="M105 89h35c48 0 25-46 76-46h24m-9-8 9 8-9 8"/>
+          <rect x="252" y="13" width="140" height="60" rx="10"/>
+          <text x="322" y="49">Old version</text>
+        </g>
+        <g class="version new">
+          <path class="line" d="M105 89h35c48 0 25 48 76 48h24m-9-8 9 8-9 8"/>
+          <rect x="252" y="107" width="140" height="60" rx="10"/>
+          <text x="322" y="143">Update</text>
+        </g>
+      </svg>
+    </div>
+    <ol class="frames">
+      
+      <li data-at="0" data-state="before">
+        <span class="frame-time">0:00</span>
+        <h3>The update arrives</h3>
+        <p>The old version still serves visitors while Backbar prepares the new one.</p>
+      </li>
+      
+      <li data-at="21998" data-state="switch">
+        <span class="frame-time">0:22</span>
+        <h3>The switch begins</h3>
+        <p>Backbar starts sending visitors to the new version. Its public page stops working.</p>
+      </li>
+      
+      <li data-at="38664" data-state="check">
+        <span class="frame-time">0:39</span>
+        <h3>The page fails its check</h3>
+        <p>Backbar checks the page a visitor would open. The page returns an error.</p>
+      </li>
+      
+      <li data-at="67604" data-state="return">
+        <span class="frame-time">1:08</span>
+        <h3>Backbar switches back</h3>
+        <p>The server automatically directs visitors back to the old version.</p>
+      </li>
+      
+      <li data-at="76994" data-state="restored">
+        <span class="frame-time">1:17</span>
+        <h3>The old version is back</h3>
+        <p>The page works again. We later found every accepted save in the app.</p>
+      </li>
+      
+    </ol>
+    <div class="controls" hidden>
+      <div class="track">
+        <span>Trial time</span>
+        <progress aria-label="Elapsed trial time" value="0"></progress>
+        <span role="timer"><span data-clock>0:00</span> / 1:17</span>
+      </div>
+      <div class="actions">
+        <button type="button" data-play>Play</button>
+        <button type="button" data-back aria-disabled="true">Previous</button>
+        <button type="button" data-next>Next</button>
+        <span>2× speed · 39 seconds</span>
+      </div>
+    </div>
+  </div>
+  <div class="report">
+    <p class="result">All 449 accepted saves survived</p>
+    <div>
+      <p>Visitors saw errors for 47.4 seconds. Of 451 save attempts, the app accepted 449. After recovery, each accepted save appeared exactly once.</p>
+      <p>This test broke the page during the switch. If a version fails later, Backbar alerts a person to decide what to do.</p>
+      <p class="source"><a href="https://github.com/backbar-dev/machine/actions/runs/52692017586" target="_blank" rel="noopener">Rollback trial, case B</a>. Case B finished before the wider run was cancelled.</p>
+    </div>
+  </div>
+</article>
 
-        <p class="result">449 of 449 saves preserved</p>
-        <div class="report">
-          <h2>An update broke the public page</h2>
-          <p>The new version took traffic, then its public page stopped working. Backbar switched back to the previous version automatically. Visitors saw errors for 47.4 seconds. We checked the database afterwards. Every save the app had accepted appeared exactly once. Backbar checks a new version while it goes live. If a version fails later, Backbar sends an alert, and a person decides.</p>
-          <div class="source">
-            <span>30 December 2026</span>
-            <p><a href="https://github.com/backbar-dev/machine/actions/runs/52692017586" target="_blank" rel="noopener">Rollback trial, case B</a>. Case B finished before the wider run was cancelled.</p>
-          </div>
-        </div>
-      </article>
     
-      <article>
+    
+      
+    <article>
         
 <svg class="scene" viewBox="0 0 208 176" width="208" height="176" fill="none" stroke="#142541" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
   <path d="m8 120 96 50 96-50-96-50Z" stroke="#a5b5cc" stroke-width="1.5" stroke-dasharray="2 6"/>
@@ -94,7 +150,9 @@
         </div>
       </article>
     
-      <article>
+    
+      
+    <article>
         
 <svg class="scene" viewBox="0 0 208 176" width="208" height="176" fill="none" stroke="#142541" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
   <path d="m8 120 96 50 96-50-96-50Z" stroke="#a5b5cc" stroke-width="1.5" stroke-dasharray="2 6"/>
@@ -122,6 +180,7 @@
           </div>
         </div>
       </article>
+    
     
   </main>
   <footer>

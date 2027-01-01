@@ -11,7 +11,7 @@
 # scaffold-proxy-subnet: 10.232.188.0/24
 services:
   bookings:
-    image: ghcr.io/backbar-dev/bookings:main@sha256:be38b65865cc555b845cb1dd5c1755ee10959ee3871977636865f7bd612a989b
+    image: ghcr.io/backbar-dev/bookings:main@sha256:f4e0a0bc85e422adbdaeefbdf685787c43bced11ba54300b32f338cc234e3c30
     labels:
       vps-scaffold.demo.prepare: "-demo-data"
     restart: unless-stopped
