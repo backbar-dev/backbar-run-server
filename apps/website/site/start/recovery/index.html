@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Recovery trials · Backbar</title>
+  <meta name="description" content="We broke an app, tried an update that asked for more access and rebuilt a server from backup. Here’s what happened in three separate tests.">
+  <link rel="canonical" href="https://backbar.run/start/recovery/">
+  <link rel="icon" href="/images/waveform/icon.1b9bb784e2650ceadd165d8b647b6d9fae8266a70604831d4fbd5c7788630227.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/recovery.min.84f8f1a51856fa5d3cef352eeaeae44a5c566f440b4eab0e598b940ed8620930.css" integrity="sha256-hPjxpRhW&#43;l087zUu6urkSlxWb0QLTqsOWYuUDthiCTA=">
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <a class="brand" href="/" aria-label="Backbar home">
+        <svg width="43" height="27" viewBox="0 0 132 80" aria-hidden="true"><path d="M4 66 H26 L33 30 C35 20 41 16 53 15 L99 10 L105 57 C106 63 109 66 116 66 H128" fill="none" stroke="#F2D14B" stroke-width="9"/></svg>
+        backbar
+      </a>
+      <a href="https://southbay.backbar.run/">Try the demo<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+</a>
+    </nav>
+    <div class="intro">
+      <p>Recovery trials</p>
+      <h1>What happens when something goes wrong?</h1>
+      <p>We broke an app, tried an update that asked for more access and rebuilt a server from backup. Here’s what happened in three separate tests.</p>
+    </div>
+  </header>
+  <main>
+    
+      <article>
+        
+<svg class="scene" viewBox="0 0 208 176" width="208" height="176" fill="none" stroke="#142541" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <path d="m8 120 96 50 96-50-96-50Z" stroke="#a5b5cc" stroke-width="1.5" stroke-dasharray="2 6"/>
+  <path d="M18 98v13q0 5 6 8l74 38q6 3 12 0l74-38q6-3 6-8V98" fill="#142541"/>
+  <path d="m24 92 74-38q6-3 12 0l74 38q12 6 0 12l-74 38q-6 3-12 0l-74-38q-12-6 0-12Z" fill="#e6eff9"/>
+  <path d="m33 114 24 12m5 2 6 3" stroke="white"/>
+  <path d="m169 118 2-1m5-2 2-1" stroke="#5be08a"/>
+  
+    <g transform="translate(61 79) matrix(1 .51 -1 .51 0 0)">
+      <rect x="-21" y="-21" width="42" height="42" rx="6" fill="#5be08a"/>
+      <path d="m-10 0 7 7L10-8" stroke-width="4"/>
+    </g>
+    <g transform="translate(143 79) matrix(1 .51 -1 .51 0 0)">
+      <rect x="-21" y="-21" width="42" height="42" rx="6" fill="#ff8979"/>
+      <path d="m-8-8 16 16M8-8-8 8" stroke-width="4"/>
+    </g>
+    <path d="M145 45a43 35 0 0 0-85 5" stroke-width="5"/>
+    <path d="m44 38 15 16 18-15" stroke-width="5"/>
+  
+</svg>
+
+        <p class="result">449 of 449 saves preserved</p>
+        <div class="report">
+          <h2>An update broke the public page</h2>
+          <p>The new version took traffic, then its public page stopped working. Backbar switched back to the previous version automatically. Visitors saw errors for 47.4 seconds. We checked the database afterwards. Every save the app had accepted appeared exactly once. Backbar checks a new version while it goes live. If a version fails later, Backbar sends an alert, and a person decides.</p>
+          <div class="source">
+            <span>30 December 2026</span>
+            <p><a href="https://github.com/backbar-dev/machine/actions/runs/52692017586" target="_blank" rel="noopener">Rollback trial, case B</a>. Case B finished before the wider run was cancelled.</p>
+          </div>
+        </div>
+      </article>
+    
+      <article>
+        
+<svg class="scene" viewBox="0 0 208 176" width="208" height="176" fill="none" stroke="#142541" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <path d="m8 120 96 50 96-50-96-50Z" stroke="#a5b5cc" stroke-width="1.5" stroke-dasharray="2 6"/>
+  <path d="M18 98v13q0 5 6 8l74 38q6 3 12 0l74-38q6-3 6-8V98" fill="#142541"/>
+  <path d="m24 92 74-38q6-3 12 0l74 38q12 6 0 12l-74 38q-6 3-12 0l-74-38q-12-6 0-12Z" fill="#e6eff9"/>
+  <path d="m33 114 24 12m5 2 6 3" stroke="white"/>
+  <path d="m169 118 2-1m5-2 2-1" stroke="#5be08a"/>
+  
+    <path d="M62 65v20m84-20v20" stroke-dasharray="2 5"/>
+    <rect x="31" y="14" width="62" height="54" rx="11" fill="#142541"/>
+    <rect x="31" y="9" width="62" height="54" rx="11" fill="#f2d14b"/>
+    <path d="M55 26v20m14-20v20" stroke-width="6"/>
+    <rect x="115" y="42" width="62" height="54" rx="11" fill="#142541"/>
+    <rect x="115" y="37" width="62" height="54" rx="11" fill="#5be08a"/>
+    <path d="m133 64 9 9 18-19" stroke-width="5"/>
+    <path d="M146 10v15m-8-7 8 8 8-8" stroke-width="3"/>
+  
+</svg>
+
+        <p class="result">1 update held · 1 update installed</p>
+        <div class="report">
+          <h2>One app asked for more access</h2>
+          <p>Two apps had updates in the same push. One asked for access the administrator hadn’t granted. Backbar left that app running unchanged, installed the other update and sent one alert.</p>
+          <div class="source">
+            <span>31 December 2026</span>
+            <p><a href="https://github.com/backbar-dev/machine/actions/runs/52874866621" target="_blank" rel="noopener">Two-app trial</a> · <a href="https://github.com/backbar-dev/machine/pull/319" target="_blank" rel="noopener">What changed in Machine</a>. This test used the fix released after RC3.</p>
+          </div>
+        </div>
+      </article>
+    
+      <article>
+        
+<svg class="scene" viewBox="0 0 208 176" width="208" height="176" fill="none" stroke="#142541" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <path d="m8 120 96 50 96-50-96-50Z" stroke="#a5b5cc" stroke-width="1.5" stroke-dasharray="2 6"/>
+  <path d="M18 98v13q0 5 6 8l74 38q6 3 12 0l74-38q6-3 6-8V98" fill="#142541"/>
+  <path d="m24 92 74-38q6-3 12 0l74 38q12 6 0 12l-74 38q-6 3-12 0l-74-38q-12-6 0-12Z" fill="#e6eff9"/>
+  <path d="m33 114 24 12m5 2 6 3" stroke="white"/>
+  <path d="m169 118 2-1m5-2 2-1" stroke="#5be08a"/>
+  
+    <path d="M63 35v60a41 17 0 0 0 82 0V35" fill="#63d9ee"/>
+    <path d="M63 55a41 17 0 0 0 82 0M63 75a41 17 0 0 0 82 0"/>
+    <ellipse cx="104" cy="35" rx="41" ry="17" fill="#b1f0fa"/>
+    <path d="m78 56 5 1m-5 19 5 1m-5 19 5 1"/>
+    <circle cx="146" cy="87" r="24" fill="#5be08a"/>
+    <path d="m134 87 8 8 15-17" stroke-width="5"/>
+  
+</svg>
+
+        <p class="result">3,077 records restored</p>
+        <div class="report">
+          <h2>A replacement server started from backup</h2>
+          <p>After upgrading from RC2 to RC3, we rebuilt a virtual server. The replacement restored every record across three apps in 37 minutes. The same authenticator worked again. We simulated AWS, DNS and email.</p>
+          <div class="source">
+            <span>31 December 2026</span>
+            <p><a href="https://github.com/backbar-dev/theatre/releases/tag/v1.0.0-rc.3" target="_blank" rel="noopener">Rebuild results</a> · <a href="https://github.com/backbar-dev/machine/actions/runs/52851903356/job/163662892939" target="_blank" rel="noopener">Replacement run</a></p>
+          </div>
+        </div>
+      </article>
+    
+  </main>
+  <footer>
+    <nav aria-label="Continue">
+      <a href="/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg>
+Backbar home</a>
+      <a href="https://monitor.backbar.run/">See the live server<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+</a>
+    </nav>
+  </footer>
+</body>
+</html>
