@@ -1,12 +1,12 @@
 'use strict';
-const BUILD = 1798784691;
+const BUILD = 1798787417;
 const SITE = {"access":"public","days":30,"offline":true,"sections":{"about":{"access":"public","offline":true},"handbook":{"access":"public","offline":true},"joining":{"access":"public","offline":true},"news":{"access":"public","offline":true},"racing":{"access":"public","offline":true}}};
 // Retire the old articles once. Keep saved tasks across routine rebuilds.
 const PAGES = 'hb-pages-club-tasks';
 const ASSETS = 'hb-assets-club-tasks';
 // South Bay publishes the checklist style and illustrations beside the pages.
 const CLUB_ART = /^\/(?:handbook|racing)\/.+\.(?:css|webp)$/;
-const CLUB_INDEX = "/en.search-data.min.29d0fd24c187d09d11f7cbdb06c1f89ebb2b25881eeb3d0fe7af4748061112cf.json";
+const CLUB_INDEX = "/en.search-data.min.c60d6b3540b8f3a9cc7d85a793e246067beba75e74ac77aa0804a9d0c447bfcb.json";
 const DAY = 24 * 60 * 60 * 1000;
 // Files every page loads, saved so that a saved page still shows properly.
 const ASSET_RE = /^\/(?:css|js|brands|images)\/|^\/[a-z]{2}\.search\.min\.|^\/favicon|^\/apple-touch-icon/;
@@ -181,4 +181,4 @@ self.addEventListener('message', (event) => {
   if (event.origin && event.origin !== self.location.origin) return;
   if (event.data && event.data.type === 'forget-gated') event.waitUntil(forgetGated());
 });
-// Build 2027-01-01T06:24:51Z; a new build replaces this worker.
+// Build 2027-01-01T07:10:17Z; a new build replaces this worker.
