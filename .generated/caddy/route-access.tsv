@@ -36,7 +36,6 @@ requests.demo.backbar.run	public	/static /static/*: stylesheets, scripts and fon
 requests.demo.backbar.run	roles	requests admin
 requests.demo.backbar.run	roles	requests user
 southbay.{$DOMAIN}	public	Public club export only. No members' handbook, account or editor.
-starterapp.{$DOMAIN}	public	/: the landing page
 starterapp.{$DOMAIN}	public	/brand /brand/*: logo and icons
 starterapp.{$DOMAIN}	public	/healthz: container health check
 starterapp.{$DOMAIN}	public	/privacy: the privacy policy

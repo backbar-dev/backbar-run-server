@@ -19,7 +19,7 @@ starterapp	admin	Administrator	starterapp.{$DOMAIN}
 @open	starterapp	/privacy	the privacy policy
 @path	starterapp	/admin	admin
 @path	starterapp	/notes	user
-@open	starterapp	/	the landing page
+@path	starterapp	/	user
 @open	starterapp	/static /static/*	stylesheets, scripts and fonts
 @open	starterapp	/brand /brand/*	logo and icons
 @path	starterapp	*	user
