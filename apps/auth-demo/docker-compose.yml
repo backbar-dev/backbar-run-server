@@ -3,7 +3,7 @@
 # (scaffold/docs/07-auth.md, "A demonstration gateway beside the standard one").
 services:
   auth-demo:
-    image: ghcr.io/backbar-dev/interlock:demo-sha-0b358c2fe0a17ff0ba49d7b8f1c89b1e2ebe0dc0@sha256:47cf7def224750c6cfef43b2b3fcd11c175fe7a99a758738638748002be938f2
+    image: ghcr.io/backbar-dev/interlock:demo-sha-ffda3f83727eb86dbdcf904619d20cedab730f7a@sha256:e959c817d335d5e28a39f6e717ccc7a9d700017ca1ee3239d1b43913116780cb
     restart: unless-stopped
     user: "65532:65532"
     cap_drop:
